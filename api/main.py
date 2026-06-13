@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -9,10 +10,13 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from api.demo_store import DemoStore
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "app" / "data"
 CHUNKS_PATH = ROOT / "knowledge" / "chunks" / "rag_chunks.jsonl"
+DEMO_DB_PATH = Path(os.environ.get("SAT_DEMO_DB_PATH", ROOT / "data" / "sat_demo.db"))
 
 
 def load_json(name: str) -> Any:
@@ -36,6 +40,33 @@ glossary: list[dict[str, Any]] = load_json("glosario.json")
 sources: list[dict[str, Any]] = load_json("fuentes-oficiales.json")
 chunks = load_chunks()
 stages: list[dict[str, Any]] = flow["stages"]
+demo_store = DemoStore(DEMO_DB_PATH)
+
+CASE_EVIDENCE: dict[str, list[dict[str, Any]]] = {
+    "demo-g11-descuento": [
+        {
+            "id": "evidence-g11-photo-1",
+            "type": "photo",
+            "title": "Fotografía de la intervención",
+            "description": (
+                "Imagen ficticia del vehículo y del carril observado. "
+                "Sirve para demostrar cómo el ciudadano revisaría la evidencia antes de decidir."
+            ),
+            "captured_at": "2026-06-10T09:42:00-05:00",
+            "location": "Av. Demo 123, Lima",
+            "is_mock": True,
+        },
+        {
+            "id": "evidence-g11-record-1",
+            "type": "record",
+            "title": "Datos registrados por el inspector",
+            "description": "Código G11, placa ficticia DEM001 y observación de circulación.",
+            "captured_at": "2026-06-10T09:45:00-05:00",
+            "location": "Av. Demo 123, Lima",
+            "is_mock": True,
+        },
+    ]
+}
 
 
 ACTIONS_BY_STAGE: dict[str, list[str]] = {
@@ -70,11 +101,25 @@ ACTION_LABELS: dict[str, str] = {
     "revisar_papeleta": "Revisar papeleta",
 }
 
+RISK_LABELS: dict[str, str] = {
+    "low": "bajo",
+    "medium": "medio",
+    "high": "alto",
+    "critical": "crítico",
+}
+
 
 class DiagnosisRequest(BaseModel):
     case_id: str = Field(alias="caseId")
     user_narrative_transcript: str = Field(alias="userNarrativeTranscript", max_length=4000)
     query_date: str = Field(alias="queryDate")
+
+
+class ActionSubmissionRequest(BaseModel):
+    action: str
+    user_statement: str = Field(alias="userStatement", min_length=10, max_length=1000)
+    checklist: list[str] = Field(min_length=3)
+    attachments: list[str] = Field(min_length=1)
 
 
 app = FastAPI(
@@ -121,11 +166,19 @@ def find_channel(action: str) -> dict[str, Any] | None:
 
 
 def available_actions(case: dict[str, Any]) -> list[str]:
-    return ACTIONS_BY_STAGE.get(case["stage_id"], ["consultar_expediente"])
+    return ACTIONS_BY_STAGE.get(effective_stage_id(case), ["consultar_expediente"])
+
+
+def effective_stage_id(case: dict[str, Any]) -> str:
+    latest_submission = demo_store.latest_submission(case["id"])
+    if latest_submission and latest_submission["action"] == "presentar_descargo":
+        return "emision_informe_ifi"
+    return case["stage_id"]
 
 
 def case_view(case: dict[str, Any]) -> dict[str, Any]:
-    stage = find_stage(case["stage_id"])
+    latest_submission = demo_store.latest_submission(case["id"])
+    stage = find_stage(effective_stage_id(case))
     infraction = find_infraction(case["ticket_code"])
     if stage is None:
         raise HTTPException(status_code=500, detail=f"Etapa inválida: {case['stage_id']}")
@@ -152,11 +205,13 @@ def case_view(case: dict[str, Any]) -> dict[str, Any]:
         "stage_phase": stage["phase"],
         "status": stage["name"],
         "risk_level": case["risk_level"],
-        "discount_available": case["discount_available"],
+        "discount_available": case["discount_available"] and latest_submission is None,
         "recommended_action": case["recommended_action"],
         "next_step": stage["citizen_action"],
         "summary": case["summary"],
         "infraction": infraction,
+        "evidence": CASE_EVIDENCE.get(case["id"], []),
+        "latest_submission": latest_submission,
         "mock": case["mock"],
     }
 
@@ -179,12 +234,12 @@ def journey_view(case: dict[str, Any]) -> dict[str, Any]:
         next_stage = find_stage(next_stage["next_stage"]) if next_stage["next_stage"] else None
 
     # Disconnected/alternative branches are only shown when the case is actually in them.
-    current_stage = find_stage(case["stage_id"])
+    current_stage = find_stage(effective_stage_id(case))
     if current_stage and current_stage["id"] not in seen:
         ordered_stages.append(current_stage)
 
     current_index = next(
-        (index for index, item in enumerate(ordered_stages) if item["id"] == case["stage_id"]),
+        (index for index, item in enumerate(ordered_stages) if item["id"] == effective_stage_id(case)),
         0,
     )
     timeline = []
@@ -243,6 +298,7 @@ def journey_view(case: dict[str, Any]) -> dict[str, Any]:
             {"label": "Revisar el cómputo oficial del plazo", "done": False},
         ],
         "official_channel": official_channel,
+        "submissions": demo_store.list_submissions(case["id"]),
     }
 
 
@@ -275,6 +331,72 @@ def get_case(case_id: str) -> dict[str, Any]:
     if case is None:
         raise HTTPException(status_code=404, detail="Caso no encontrado")
     return {"case": case_view(case), "journey": journey_view(case)}
+
+
+@app.get("/cases/{case_id}/evidence")
+def get_case_evidence(case_id: str) -> list[dict[str, Any]]:
+    if find_case(case_id) is None:
+        raise HTTPException(status_code=404, detail="Caso no encontrado")
+    return CASE_EVIDENCE.get(case_id, [])
+
+
+@app.get("/cases/{case_id}/tracking")
+def get_case_tracking(case_id: str) -> dict[str, Any]:
+    case = find_case(case_id)
+    if case is None:
+        raise HTTPException(status_code=404, detail="Caso no encontrado")
+    return {
+        "case": case_view(case),
+        "submissions": demo_store.list_submissions(case_id),
+        "alerts": [alert for alert in demo_store.list_alerts() if alert["case_id"] == case_id],
+    }
+
+
+@app.post("/cases/{case_id}/actions", status_code=201)
+def submit_case_action(case_id: str, payload: ActionSubmissionRequest) -> dict[str, Any]:
+    case = find_case(case_id)
+    if case is None:
+        raise HTTPException(status_code=404, detail="Caso no encontrado")
+    if payload.action not in available_actions(case):
+        raise HTTPException(status_code=409, detail="Acción no disponible para la etapa actual")
+    if case_id != "demo-g11-descuento" or payload.action != "presentar_descargo":
+        raise HTTPException(
+            status_code=409,
+            detail="El simulador transaccional inicial solo está habilitado para el descargo G11.",
+        )
+
+    submission = demo_store.create_submission(
+        case_id=case_id,
+        action=payload.action,
+        summary="Descargo ficticio presentado y pendiente de evaluación.",
+        user_statement=redact_narrative(payload.user_statement),
+        checklist=payload.checklist,
+        attachments=payload.attachments,
+    )
+    return {
+        "submission": submission,
+        "case": case_view(case),
+        "journey": journey_view(case),
+    }
+
+
+@app.get("/submissions/{submission_id}")
+def get_submission(submission_id: str) -> dict[str, Any]:
+    submission = demo_store.get_submission(submission_id)
+    if submission is None:
+        raise HTTPException(status_code=404, detail="Constancia no encontrada")
+    return submission
+
+
+@app.get("/alerts")
+def get_alerts() -> list[dict[str, Any]]:
+    return demo_store.list_alerts()
+
+
+@app.post("/demo/reset")
+def reset_demo() -> dict[str, str]:
+    demo_store.reset()
+    return {"status": "reset"}
 
 
 @app.get("/infractions/{code}")
@@ -336,7 +458,7 @@ def diagnosis(payload: DiagnosisRequest) -> dict[str, Any]:
 
     view = case_view(case)
     journey = journey_view(case)
-    stage = find_stage(case["stage_id"])
+    stage = find_stage(effective_stage_id(case))
     assert stage is not None
 
     deadlines = []
@@ -353,7 +475,7 @@ def diagnosis(payload: DiagnosisRequest) -> dict[str, Any]:
             "plain_explanation": f"{stage['description']} {stage['citizen_action']}",
             "deadlines": deadlines,
             "risks": [
-                f"Nivel de riesgo orientativo: {case['risk_level']}.",
+                f"Nivel de riesgo orientativo: {RISK_LABELS.get(case['risk_level'], case['risk_level'])}.",
                 *(
                     ["Actúa pronto y consulta el expediente por un canal oficial."]
                     if case["risk_level"] in {"high", "critical"}

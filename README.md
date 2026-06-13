@@ -146,6 +146,8 @@ iniciar el proceso. Esta opción es suficiente para un MVP o una hackatón.
 
 La primera implementación ejecutable ya está disponible en `api/main.py`. Expone casos
 agregados para la app, rutas de usuario, canales, búsqueda léxica y diagnóstico claro.
+También incluye un simulador transaccional para la historia G11: persiste descargos,
+constancias y alertas ficticias en `data/sat_demo.db`.
 
 ### Crear el entorno
 
@@ -333,6 +335,12 @@ Invoke-RestMethod "http://localhost:8000/rag/search?q=medida%20cautelar&limit=3"
 | `GET` | `/infractions/{code}` | Consultar un código normalizado |
 | `GET` | `/stages/{stage_id}` | Consultar una etapa PAS/PEC |
 | `GET` | `/cases/{case_id}` | Obtener un caso demo |
+| `GET` | `/cases/{case_id}/evidence` | Revisar evidencia ficticia |
+| `POST` | `/cases/{case_id}/actions` | Registrar el descargo ficticio G11 |
+| `GET` | `/cases/{case_id}/tracking` | Consultar etapa, constancias y alertas |
+| `GET` | `/submissions/{submission_id}` | Obtener una constancia demo |
+| `GET` | `/alerts` | Listar alertas persistidas |
+| `POST` | `/demo/reset` | Reiniciar el estado de la demostración |
 | `GET` | `/channels?action=...` | Obtener canales oficiales para una acción |
 | `GET` | `/glossary/{term}` | Consultar lenguaje ciudadano |
 | `GET` | `/rules` | Obtener reglas determinísticas |
