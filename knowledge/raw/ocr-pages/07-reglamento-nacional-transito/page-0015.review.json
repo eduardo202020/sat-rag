@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Circular con placas ilegibles o sin iluminación o que tengan adherido algún material, que impida su lectura a través de medios electrónicos, computarizados u otro tipo de mecanismos tecnológicos que permitan verificar la comisión de las infracciones de tránsito."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.88,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 15,
+  "ocr_characters": 2217
+}

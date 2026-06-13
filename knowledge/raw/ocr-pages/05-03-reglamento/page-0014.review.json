@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "..."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 0.9,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 14,
+  "ocr_characters": 2267
+}

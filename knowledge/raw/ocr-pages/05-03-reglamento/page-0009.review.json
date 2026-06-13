@@ -1,0 +1,11 @@
+{
+  "quality": "high",
+  "issues": [],
+  "suspicious_fragments": [],
+  "requires_manual_review": false,
+  "review_seconds": 0.8,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 9,
+  "ocr_characters": 2072
+}

@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and lacks clarity in some parts.",
+    "There are no apparent issues with the OCR process itself."
+  ],
+  "suspicious_fragments": [
+    "The text contains several abbreviations and acronyms that are not defined in the provided text. For example, 'Accidente' is not defined, but it is used in the text. Similarly, 'Adelantar' is mentioned but not explained.",
+    "There are no apparent issues with the OCR process itself."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.79,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 8,
+  "ocr_characters": 1682
+}

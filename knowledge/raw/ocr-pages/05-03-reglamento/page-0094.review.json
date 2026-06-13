@@ -1,0 +1,24 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas",
+    "Líneas desordenadas"
+  ],
+  "suspicious_fragments": [
+    "M. 34",
+    "M. 35",
+    "M. 36",
+    "M. 37",
+    "M. 38",
+    "M. 39",
+    "M. 40",
+    "M. 41",
+    "M. 42"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.7,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 94,
+  "ocr_characters": 2285
+}

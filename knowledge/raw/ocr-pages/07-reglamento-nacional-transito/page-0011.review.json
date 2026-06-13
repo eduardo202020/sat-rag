@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Circular transportando personas en la parte exterior de la carrocería o permitir que sobresalga parte del cuerpo de la(s) personas transportada(s) en el vehículo.",
+    "Circular por la ciclovia Grave 440.00 74.80 Multa 50 , Propietario vehículo Circular transportando cargas que sobrespasen las dimensiones de la carrocería o que se encuentran ubicadas fuera de la Grave 440.00 74.80 Multa 20 Retencion del Propietario misma; o transportar materiales sueltos, vehículo fluidos u otros sin adoptar las medidas de seguridad que impidan su caída a la vía."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 3.13,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 11,
+  "ocr_characters": 2114
+}

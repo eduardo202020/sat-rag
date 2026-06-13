@@ -1,0 +1,19 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Artículo 211°.- Remoción de vehículos descompuestos o impedidos de desplazarse.",
+    "Artículo 2120.- Estacionamiento en vías con pendientes pronunciadas.",
+    "Artículo 2130.- Estacionamiento en caminos o carreteras.",
+    "Artículo 214°,- Estacionamiento en vias de un solo sentido de dos o más carriles.",
+    "Artículo 215°,- Prohibición de estacionamiento."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.41,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 51,
+  "ocr_characters": 2308
+}

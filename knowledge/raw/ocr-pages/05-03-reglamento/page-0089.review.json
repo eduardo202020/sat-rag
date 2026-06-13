@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor OCR quality.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "a calificación como grave o leve, de conformidad con lo dispuesto en los artículos 121 122 del Código Penal."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.24,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 89,
+  "ocr_characters": 112
+}

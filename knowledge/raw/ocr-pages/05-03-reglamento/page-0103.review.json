@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Grave",
+    "Multa 8% UIT",
+    "Remoción vehículo del"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.15,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 103,
+  "ocr_characters": 2006
+}

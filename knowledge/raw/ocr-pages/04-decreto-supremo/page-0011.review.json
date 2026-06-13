@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and contains errors.",
+    "There are no clear issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text is incomplete and contains errors.",
+    "There are no clear issues with the formatting or structure of the text."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.27,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 11,
+  "ocr_characters": 2054
+}

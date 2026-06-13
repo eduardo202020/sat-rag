@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several abbreviations and acronyms that are not explained in the provided context. For example, 'ATU' stands for Autoridad de Transporte Urbano para Lima y Callao, but it is not clear what this authority does or how it relates to the rest of the document.",
+    "The text contains several instances of abbreviations and acronyms that are not explained in the provided context. For example, 'SUTRAN' stands for Superintendencia de Transporte Terrestre de Personas, Carga y Mercancías, but it is not clear what this superintendency does or how it relates to the rest of the document."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.66,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 8,
+  "ocr_characters": 1765
+}

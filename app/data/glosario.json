@@ -1,0 +1,216 @@
+[
+  {
+    "term": "PIT",
+    "plain_language": "Es la papeleta de infracción de tránsito.",
+    "technical_definition": "Papeleta de infracción de tránsito.",
+    "related_actions": [
+      "revisar_papeleta"
+    ],
+    "source": {
+      "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+      "page": 1,
+      "url": null
+    }
+  },
+  {
+    "term": "PAS",
+    "plain_language": "Es el procedimiento en el que la autoridad evalúa la infracción y decide si corresponde sancionar.",
+    "technical_definition": "Procedimiento administrativo sancionador.",
+    "related_actions": [
+      "presentar_descargo",
+      "presentar_apelacion"
+    ],
+    "source": {
+      "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+      "page": 1,
+      "url": null
+    }
+  },
+  {
+    "term": "PEC",
+    "plain_language": "Es la etapa de cobranza forzada de una obligación exigible.",
+    "technical_definition": "Procedimiento de ejecución coactiva.",
+    "related_actions": [
+      "consultar_deuda",
+      "atender_rec"
+    ],
+    "source": {
+      "file": "06-procedimiento-ejecucion-coactiva.pdf",
+      "page": 7,
+      "url": null
+    }
+  },
+  {
+    "term": "IFI",
+    "plain_language": "Es el informe que evalúa los hechos y propone una sanción o concluye que no existe infracción.",
+    "technical_definition": "Informe Final de Instrucción.",
+    "related_actions": [
+      "dar_seguimiento",
+      "presentar_reclamo"
+    ],
+    "source": {
+      "file": "08-informacion_codigo_transito_sat_rag.md",
+      "page": null,
+      "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+    }
+  },
+  {
+    "term": "Resolución Final de Sanción",
+    "plain_language": "Es la decisión final del procedimiento sancionador que se notifica al ciudadano.",
+    "technical_definition": null,
+    "related_actions": [
+      "revisar_resolucion",
+      "presentar_apelacion"
+    ],
+    "source": {
+      "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+      "page": 1,
+      "url": null
+    }
+  },
+  {
+    "term": "Sanción firme",
+    "plain_language": "Es una sanción que ya quedó firme y puede ejecutarse.",
+    "technical_definition": null,
+    "related_actions": [
+      "consultar_deuda",
+      "regularizar_deuda"
+    ],
+    "source": {
+      "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+      "page": 1,
+      "url": null
+    }
+  },
+  {
+    "term": "Resolución de Ejecución Coactiva",
+    "plain_language": "Es la resolución que inicia la cobranza coactiva y ordena cumplir la obligación dentro del plazo indicado.",
+    "technical_definition": null,
+    "related_actions": [
+      "atender_rec",
+      "consultar_expediente"
+    ],
+    "source": {
+      "file": "06-procedimiento-ejecucion-coactiva.pdf",
+      "page": 7,
+      "url": null
+    }
+  },
+  {
+    "term": "Medida cautelar",
+    "plain_language": "Es una medida que busca asegurar el cobro o cumplimiento de la obligación.",
+    "technical_definition": null,
+    "related_actions": [
+      "consultar_expediente_coactivo"
+    ],
+    "source": {
+      "file": "06-procedimiento-ejecucion-coactiva.pdf",
+      "page": 9,
+      "url": null
+    }
+  },
+  {
+    "term": "Captura vehicular",
+    "plain_language": "Es una posible afectación del vehículo mostrada por la ruta institucional dentro de la cobranza coactiva.",
+    "technical_definition": null,
+    "related_actions": [
+      "consultar_orden_captura"
+    ],
+    "source": {
+      "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+      "page": 1,
+      "url": null
+    }
+  },
+  {
+    "term": "Retención bancaria",
+    "plain_language": "Es una forma de embargo que puede recaer sobre fondos o valores en cuentas en poder de terceros.",
+    "technical_definition": null,
+    "related_actions": [
+      "consultar_expediente_coactivo"
+    ],
+    "source": {
+      "file": "06-procedimiento-ejecucion-coactiva.pdf",
+      "page": 15,
+      "url": null
+    }
+  },
+  {
+    "term": "Descargo",
+    "plain_language": "Es el escrito con argumentos y sustento para cuestionar la presunta infracción.",
+    "technical_definition": null,
+    "related_actions": [
+      "presentar_descargo"
+    ],
+    "source": {
+      "file": "08-informacion_codigo_transito_sat_rag.md",
+      "page": null,
+      "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+    }
+  },
+  {
+    "term": "Apelación",
+    "plain_language": "Es el recurso para impugnar la Resolución Final dentro del plazo aplicable.",
+    "technical_definition": null,
+    "related_actions": [
+      "presentar_apelacion"
+    ],
+    "source": {
+      "file": "08-informacion_codigo_transito_sat_rag.md",
+      "page": null,
+      "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+    }
+  },
+  {
+    "term": "Papeleta electrónica",
+    "plain_language": "Es una papeleta detectada por medios electrónicos; SAT indica que se notifica al propietario según el registro vehicular.",
+    "technical_definition": null,
+    "related_actions": [
+      "revisar_notificacion"
+    ],
+    "source": {
+      "file": "08-informacion_codigo_transito_sat_rag.md",
+      "page": null,
+      "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+    }
+  },
+  {
+    "term": "Responsabilidad solidaria",
+    "plain_language": "Significa que, en determinados códigos, el propietario también responde ante la autoridad junto con el conductor.",
+    "technical_definition": null,
+    "related_actions": [
+      "revisar_codigo"
+    ],
+    "source": {
+      "file": "08-informacion_codigo_transito_sat_rag.md",
+      "page": null,
+      "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+    }
+  },
+  {
+    "term": "UIT",
+    "plain_language": "Es la Unidad Impositiva Tributaria usada como referencia para calcular multas.",
+    "technical_definition": "Unidad Impositiva Tributaria.",
+    "related_actions": [
+      "calcular_multa"
+    ],
+    "source": {
+      "file": "08-informacion_codigo_transito_sat_rag.md",
+      "page": null,
+      "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+    }
+  },
+  {
+    "term": "Reincidencia",
+    "plain_language": "Es cometer nuevamente la misma infracción dentro de doce meses; SAT indica que se sanciona con el doble de la multa.",
+    "technical_definition": null,
+    "related_actions": [
+      "revisar_historial"
+    ],
+    "source": {
+      "file": "08-informacion_codigo_transito_sat_rag.md",
+      "page": null,
+      "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of characters that do not appear to belong in a legal document, such as '¡', '¿', and '…'"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.49,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 72,
+  "ocr_characters": 2063
+}

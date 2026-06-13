@@ -1,0 +1,19 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Grave 440.00 74.80 Multa 30 Propietario",
+    "Grave 440.00 74.80 Multa 40",
+    "Grave 440.00 74.80 Multa 5",
+    "Grave 220.00 37.40 Multa 5",
+    "Grave 220.00 37.40 Multa 10"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.27,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 16,
+  "ocr_characters": 2388
+}

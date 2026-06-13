@@ -1,0 +1,14 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the transcription itself, but the formatting and structure of the text could be improved for better readability."
+  ],
+  "suspicious_fragments": [],
+  "requires_manual_review": true,
+  "review_seconds": 1.25,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 19,
+  "ocr_characters": 2013
+}

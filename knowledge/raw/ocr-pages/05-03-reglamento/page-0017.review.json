@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and does not provide a clear definition of the terms used in the article.",
+    "There are no apparent issues with the formatting or structure of the text.",
+    "The text contains several instances of missing words, which may indicate OCR errors."
+  ],
+  "suspicious_fragments": [
+    "Artículo 220.- Responsabilidad solidaria. Artículo 23°.- Responsabilidad objetiva. Artículo 240.- Prohibiciones. Artículo 25°.- Salientes. Artículo 26°.- Otras actividades."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.16,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 17,
+  "ocr_characters": 2026
+}

@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and contains missing words.",
+    "There are no apparent issues with the formatting or line breaks."
+  ],
+  "suspicious_fragments": [
+    "The text appears to be cut off at the end of the page. The last sentence is not fully visible."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.29,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 4,
+  "ocr_characters": 2133
+}

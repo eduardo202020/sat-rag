@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and lacks clarity in some parts.",
+    "There are no clear definitions for some terms such as 'Señal colocada o pintada', 'Paso a nivel', 'Peatón', 'Peso Bruto', 'Preferencia de paso', 'Remoción', 'Remolcador', 'Remolque', 'É Retención de la Licencia de Conducir', 'Retención', 'Semáforo', 'Semirremolque', 'Señal de Tránsito', 'Sobrepasar', 'Tránsito'"
+  ],
+  "suspicious_fragments": [
+    "..."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.26,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 10,
+  "ocr_characters": 1850
+}

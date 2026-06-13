@@ -1,0 +1,22 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas",
+    "Líneas desordenadas"
+  ],
+  "suspicious_fragments": [
+    "Artículo 960.- Número máximo de pasajeros.",
+    "Artículo 97°.- Abastecimiento de combustible.",
+    "Artículo 98°.- Uso de la bocina.",
+    "Artículo 99°.- Uso de señales audibles y visibles.",
+    "Artículo 1000.- Seguridad de la carga.",
+    "Artículo 101°.- Transporte de la carga.",
+    "Artículo 102°.- Conductores de vehículos menores."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.41,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 33,
+  "ocr_characters": 2490
+}

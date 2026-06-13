@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and contains errors in punctuation and capitalization.",
+    "There are missing words and phrases, making it difficult to understand the content."
+  ],
+  "suspicious_fragments": [
+    "The text appears to be a fragment of a larger document, possibly a legal or regulatory text. The formatting and structure suggest that it may have been extracted from a PDF file using OCR technology.",
+    "There are no clear indications of any specific issues with the content itself, such as grammatical errors or inconsistencies in spelling."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.95,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 52,
+  "ocr_characters": 2015
+}

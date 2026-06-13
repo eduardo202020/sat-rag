@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of characters that do not appear to belong in a legal document, such as 'Balizas', 'intermitentes de color ámbar', and 'luces altas y bajas'.",
+    "There are also instances where the text is cut off or incomplete, such as 'Artículo 244°.- Uso de luces altas y bajas.' and 'Artículo — 2450.-- Medidas para’ evitar | encandilamiento o deslumbramiento.'"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.4,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 59,
+  "ocr_characters": 2003
+}

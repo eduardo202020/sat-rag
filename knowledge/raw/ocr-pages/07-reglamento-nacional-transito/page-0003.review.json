@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "No se comprende el contenido del texto"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.12,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 3,
+  "ocr_characters": 2010
+}

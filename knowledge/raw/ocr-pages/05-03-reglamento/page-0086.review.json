@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also some characters that do not appear to be part of the original text.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of characters that do not appear to be part of the original text, such as '¿Pomunicaciones' and '¿'.",
+    "The text is not well-structured and does not follow a clear logical flow."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.04,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 86,
+  "ocr_characters": 2842
+}

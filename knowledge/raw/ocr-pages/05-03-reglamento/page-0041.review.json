@@ -1,0 +1,20 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Artículo 154°.- Señales para girar.",
+    "Artículo 155°.- Prohibición.",
+    "Artículo 156°.- Ciclovias.",
+    "Artículo 157°.- Uso de las vías con vehículos menores de servicio de transporte.",
+    "Artículo 158°.- Uso de las vías con vehículos de tracción animal.",
+    "Artículo 159°.- Uso de las vías con animales."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.29,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 41,
+  "ocr_characters": 2201
+}

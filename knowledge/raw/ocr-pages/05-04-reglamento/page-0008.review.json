@@ -1,0 +1,14 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and lacks context.",
+    "There are no apparent issues with the OCR quality itself."
+  ],
+  "suspicious_fragments": [],
+  "requires_manual_review": true,
+  "review_seconds": 1.15,
+  "model": "qwen-ocr-review",
+  "source_file": "05-04-reglamento.pdf",
+  "page": 8,
+  "ocr_characters": 2731
+}

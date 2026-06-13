@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Remoción del vehículo",
+    "Estacionar un vehículo a distancia menor a un metro de otro ya estacionado",
+    "Desplazar o empujar un vehículo bien estacionado, con al propósito de ampliar un espacio"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.62,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 102,
+  "ocr_characters": 1768
+}

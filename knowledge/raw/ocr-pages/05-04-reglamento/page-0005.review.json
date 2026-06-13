@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of abbreviations and acronyms that are not explained in the provided context. For example, 'OCR' stands for Optical Character Recognition, but it is not clear what this term refers to in the text.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.97,
+  "model": "qwen-ocr-review",
+  "source_file": "05-04-reglamento.pdf",
+  "page": 5,
+  "ocr_characters": 3074
+}

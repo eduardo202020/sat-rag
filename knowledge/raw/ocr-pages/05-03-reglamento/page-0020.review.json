@@ -1,0 +1,20 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas",
+    "Líneas desordenadas"
+  ],
+  "suspicious_fragments": [
+    "Artículo 35°.- Conservación de la señalización.",
+    "Artículo 36°.- Señales temporales en caso de ejecución de obras en la vía.",
+    "Artículo 37°.- Dispositivos de regulación del tránsito.",
+    "Artículo 38°.- Obediencia a los dispositivos de regulación del tránsito.",
+    "Artículo 39°.- Obligaciones del ejecutor de obras en la vía pública."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.48,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 20,
+  "ocr_characters": 2772
+}

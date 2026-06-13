@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and cut off at the end of the page.",
+    "There are no clear signs of OCR defects such as palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "suspicious_fragments": [
+    "The text is incomplete and cut off at the end of the page.",
+    "There are no clear signs of OCR defects such as palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.14,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 38,
+  "ocr_characters": 2207
+}

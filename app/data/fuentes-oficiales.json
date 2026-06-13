@@ -1,0 +1,171 @@
+[
+  {
+    "id": "01_ruta_papeleta_infraccion_transito",
+    "title": "Ruta de la papeleta de infracción de tránsito",
+    "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "timeline",
+      "plazos",
+      "riesgo"
+    ],
+    "priority": "high"
+  },
+  {
+    "id": "02_02_ley_general_transporte_transito",
+    "title": "Ley General de Transporte y Tránsito Terrestre - copia duplicada",
+    "file": "02-02LEY GENERAL DE TRANSPORTE Y Transporte terrestre.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "normativa"
+    ],
+    "priority": "low",
+    "duplicate_of": "02-LEY GENERAL DE TRANSPORTE Y Transporte terrestre.pdf"
+  },
+  {
+    "id": "02_ley_general_transporte_transito",
+    "title": "Ley General de Transporte y Tránsito Terrestre",
+    "file": "02-LEY GENERAL DE TRANSPORTE Y Transporte terrestre.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "normativa"
+    ],
+    "priority": "medium"
+  },
+  {
+    "id": "03_ley_procedimiento_administrativo_general",
+    "title": "Ley del Procedimiento Administrativo General",
+    "file": "03- ley del procedimiento administrativo general.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "procedimiento_administrativo"
+    ],
+    "priority": "medium"
+  },
+  {
+    "id": "04_decreto_supremo",
+    "title": "Decreto Supremo",
+    "file": "04-decreto_supremo.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "normativa"
+    ],
+    "priority": "medium"
+  },
+  {
+    "id": "05_01_reglamento",
+    "title": "Reglamento Nacional de Tránsito - publicación y anexos",
+    "file": "05-01-reglamento.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "tabla_infracciones",
+      "normativa"
+    ],
+    "priority": "high"
+  },
+  {
+    "id": "05_02_reglamento",
+    "title": "Texto Único Ordenado del Reglamento Nacional de Tránsito",
+    "file": "05-02-reglamento.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "plazos",
+      "descuentos",
+      "procedimiento",
+      "normativa"
+    ],
+    "priority": "high"
+  },
+  {
+    "id": "05_03_reglamento",
+    "title": "Reglamento - parte 03",
+    "file": "05-03-reglamento.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "normativa"
+    ],
+    "priority": "medium"
+  },
+  {
+    "id": "05_04_reglamento",
+    "title": "Reglamento - parte 04",
+    "file": "05-04-reglamento.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "normativa"
+    ],
+    "priority": "medium"
+  },
+  {
+    "id": "06_procedimiento_ejecucion_coactiva",
+    "title": "Texto Único Ordenado de la Ley de Procedimiento de Ejecución Coactiva",
+    "file": "06-procedimiento-ejecucion-coactiva.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "ejecucion_coactiva",
+      "plazos",
+      "riesgo",
+      "medidas_cautelares"
+    ],
+    "priority": "high"
+  },
+  {
+    "id": "07_reglamento_nacional_transito",
+    "title": "Reglamento Nacional de Tránsito",
+    "file": "07-reglamento-nacional-transito.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "normativa"
+    ],
+    "priority": "medium"
+  },
+  {
+    "id": "08_informacion_codigo_transito_sat",
+    "title": "Información del Código de Tránsito - SAT Lima",
+    "file": "08-informacion_codigo_transito_sat_rag.md",
+    "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito",
+    "type": "markdown",
+    "used_for": [
+      "descuentos",
+      "descargo",
+      "apelacion",
+      "glosario",
+      "responsabilidad_solidaria"
+    ],
+    "priority": "high"
+  },
+  {
+    "id": "09_enlaces_plataforma_digital_sat",
+    "title": "Enlaces de la plataforma digital de servicios del SAT",
+    "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+    "url": null,
+    "type": "pdf",
+    "used_for": [
+      "canales_sat",
+      "acciones"
+    ],
+    "priority": "high"
+  },
+  {
+    "id": "16_ruta_datos_abiertos",
+    "title": "Ruta de datos abiertos",
+    "file": "16-RUTA DE DATOS ABIERTOS.pdf",
+    "url": "https://www.sat.gob.pe/WebSiteV9/DatosAbiertos",
+    "type": "pdf",
+    "used_for": [
+      "datos_abiertos"
+    ],
+    "priority": "medium"
+  }
+]

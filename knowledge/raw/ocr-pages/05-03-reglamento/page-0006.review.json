@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Artículo 7°.- Vigencia",
+    "Artículo 8°.- Refrendo."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 0.96,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 6,
+  "ocr_characters": 615
+}

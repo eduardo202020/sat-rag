@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas",
+    "Líneas desordenadas"
+  ],
+  "suspicious_fragments": [
+    "..."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 0.91,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 57,
+  "ocr_characters": 1832
+}

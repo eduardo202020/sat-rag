@@ -1,0 +1,19 @@
+{
+  "quality": "medium",
+  "issues": [
+    "The text is not well-formatted and contains some errors in punctuation and capitalization.",
+    "There are some words that are not recognized by the OCR software, such as 'cambiar' instead of 'cambiar la luz ámbar'.",
+    "The text is not coherent and does not follow a logical structure."
+  ],
+  "suspicious_fragments": [
+    "The text contains some unusual phrases, such as 'el paso' which means 'the step' in Spanish.",
+    "The text contains some words that are not recognized by the OCR software, such as 'cambiar la luz ámbar'.",
+    "The text does not follow a logical structure and is difficult to understand."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.47,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 28,
+  "ocr_characters": 2473
+}

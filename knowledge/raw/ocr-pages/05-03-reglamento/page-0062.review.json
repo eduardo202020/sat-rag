@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and cut off at the end of the page.",
+    "There are no clear headings or subheadings to indicate the structure of the content."
+  ],
+  "suspicious_fragments": [
+    "The text appears to be a mix of Spanish and English, with some words missing or incorrect.",
+    "The text contains abbreviations and acronyms that are not explained."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.6,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 62,
+  "ocr_characters": 2441
+}

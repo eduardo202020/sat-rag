@@ -1,0 +1,135 @@
+[
+  {
+    "id": "alerta_pitazo",
+    "name": "Alerta Pitazo",
+    "citizen_need": "Recibir alertas sobre papeletas registradas u órdenes de captura del vehículo.",
+    "recommended_for_actions": [
+      "activar_alertas",
+      "consultar_orden_captura"
+    ],
+    "url": "https://www.sat.gob.pe/VirtualSAT/modulos/pitazo/default.aspx",
+    "description": "Servicio preventivo e informativo gratuito, previo registro del usuario.",
+    "requires_auth": true,
+    "external": true,
+    "source": {
+      "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "page": 1,
+      "url": null
+    }
+  },
+  {
+    "id": "consultas_en_linea",
+    "name": "Consultas en Línea",
+    "citizen_need": "Consultar deudas, multas, captura, internamiento y estados de cuenta.",
+    "recommended_for_actions": [
+      "consultar_deuda",
+      "consultar_papeleta",
+      "consultar_orden_captura"
+    ],
+    "url": "https://www.sat.gob.pe/VirtualSAT/",
+    "description": "Menú de consultas tributarias y no tributarias del SAT.",
+    "requires_auth": null,
+    "external": true,
+    "source": {
+      "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "page": 2,
+      "url": null
+    }
+  },
+  {
+    "id": "pagos_en_linea",
+    "name": "Pagos en Línea",
+    "citizen_need": "Pagar papeleta o registrar y pagar papeleta.",
+    "recommended_for_actions": [
+      "pagar",
+      "registrar_y_pagar_papeleta",
+      "regularizar_deuda"
+    ],
+    "url": "https://www.sat.gob.pe/pagosenlinea/",
+    "description": "Permite pagar tributos, papeletas, compromisos de pago y registrar una papeleta para pagarla.",
+    "requires_auth": null,
+    "external": true,
+    "source": {
+      "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "page": 3,
+      "url": null
+    }
+  },
+  {
+    "id": "mesa_partes_digital",
+    "name": "Mesa de Partes Digital",
+    "citizen_need": "Presentar escritos, documentos o solicitudes.",
+    "recommended_for_actions": [
+      "presentar_descargo",
+      "presentar_apelacion",
+      "presentar_reclamo",
+      "presentar_solicitud"
+    ],
+    "url": "https://app.sat.gob.pe/avisat/MesaPartesDigital",
+    "description": "Plataforma web para presentar documentos desde un dispositivo con Internet.",
+    "requires_auth": null,
+    "external": true,
+    "source": {
+      "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "page": 4,
+      "url": null
+    }
+  },
+  {
+    "id": "agencia_virtual_sat",
+    "name": "Agencia Virtual SAT",
+    "citizen_need": "Acceder a servicios virtuales personalizados del SAT.",
+    "recommended_for_actions": [
+      "consultar_servicios_personalizados",
+      "dar_seguimiento"
+    ],
+    "url": "https://app.sat.gob.pe/Avisat/",
+    "description": "Acceso institucional a la Agencia Virtual SAT. La fuente contiene un enlace de inicio de sesión con parámetros temporales.",
+    "requires_auth": true,
+    "external": true,
+    "source": {
+      "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "page": 5,
+      "url": null
+    },
+    "requires_manual_review": true
+  },
+  {
+    "id": "estado_expedientes_transito",
+    "name": "Estado de los Expedientes de Tránsito",
+    "citizen_need": "Verificar el estado de descargos y otros expedientes de tránsito.",
+    "recommended_for_actions": [
+      "consultar_expediente",
+      "dar_seguimiento",
+      "consultar_descargo"
+    ],
+    "url": "https://www.sat.gob.pe/websitev8/modulos/consultas/Buscador_Expedientesv2.aspx",
+    "description": "Consulta de descargos, reconsideraciones, improcedencias, prescripciones, devoluciones y compensaciones.",
+    "requires_auth": false,
+    "external": true,
+    "source": {
+      "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "page": 6,
+      "url": null
+    }
+  },
+  {
+    "id": "smart_sat",
+    "name": "SmartSAT",
+    "citizen_need": "Consultar y pagar deudas desde el celular.",
+    "recommended_for_actions": [
+      "consultar_deuda",
+      "pagar"
+    ],
+    "url": null,
+    "description": "Aplicación móvil del SAT de Lima para consultar y pagar deudas tributarias y no tributarias.",
+    "requires_auth": null,
+    "external": true,
+    "source": {
+      "file": "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "page": 7,
+      "url": null
+    },
+    "requires_manual_review": true
+  }
+]

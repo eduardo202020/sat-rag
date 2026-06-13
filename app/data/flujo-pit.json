@@ -1,0 +1,232 @@
+{
+  "version": "1.0",
+  "description": "Ruta de la papeleta de infracción de tránsito",
+  "stages": [
+    {
+      "id": "pit_emitida",
+      "name": "PIT emitida",
+      "phase": "PAS",
+      "description": "Se emite la papeleta de infracción de tránsito.",
+      "citizen_action": "Revisar los datos de la papeleta y conservar una copia.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "inicio_pas",
+      "risk_level": "low",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      }
+    },
+    {
+      "id": "inicio_pas",
+      "name": "Inicio del procedimiento sancionador",
+      "phase": "PAS",
+      "description": "El ciudadano recibe la papeleta y se inicia el procedimiento.",
+      "citizen_action": "Revisar la infracción y decidir entre pagar con beneficio, si corresponde, o presentar descargo.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "plazo_inicial_5_dias",
+      "risk_level": "low",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      }
+    },
+    {
+      "id": "plazo_inicial_5_dias",
+      "name": "Plazo inicial de 5 días hábiles",
+      "phase": "PAS",
+      "description": "Periodo inicial para presentar descargo o pagar con descuento cuando corresponda.",
+      "citizen_action": "Presentar descargo sustentado o pagar con el descuento aplicable.",
+      "deadline_days": 5,
+      "deadline_type": "dias_habiles",
+      "next_stage": "emision_informe_ifi",
+      "risk_level": "medium",
+      "source": {
+        "file": "08-informacion_codigo_transito_sat_rag.md",
+        "page": null,
+        "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+      }
+    },
+    {
+      "id": "emision_informe_ifi",
+      "name": "Emisión del Informe Final de Instrucción (IFI)",
+      "phase": "PAS",
+      "description": "La autoridad evalúa los hechos y formula un informe sobre la infracción.",
+      "citizen_action": "Dar seguimiento al expediente.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "notificacion_informe",
+      "risk_level": "medium",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      }
+    },
+    {
+      "id": "notificacion_informe",
+      "name": "Notificación del informe",
+      "phase": "PAS",
+      "description": "La ruta indica una notificación separada del informe en el supuesto señalado en el documento.",
+      "citizen_action": "Leer el informe y revisar las opciones indicadas en la notificación.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "plazo_reclamo_informe",
+      "risk_level": "medium",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      },
+      "requires_manual_review": true
+    },
+    {
+      "id": "plazo_reclamo_informe",
+      "name": "Plazo para reclamo contra el informe",
+      "phase": "PAS",
+      "description": "La ruta muestra un plazo de 5 días y una posible prórroga de 5 días adicionales.",
+      "citizen_action": "Presentar reclamo contra el informe o solicitar prórroga, si corresponde.",
+      "deadline_days": 5,
+      "deadline_type": null,
+      "next_stage": "resolucion_final_sancion",
+      "risk_level": "medium",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      },
+      "requires_manual_review": true
+    },
+    {
+      "id": "resolucion_final_sancion",
+      "name": "Resolución Final de Sanción",
+      "phase": "PAS",
+      "description": "Se emite y notifica la Resolución Final de Sanción.",
+      "citizen_action": "Revisar la resolución y evaluar si corresponde apelar.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "plazo_apelacion_15_dias_habiles",
+      "risk_level": "medium",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      }
+    },
+    {
+      "id": "plazo_apelacion_15_dias_habiles",
+      "name": "Plazo de apelación",
+      "phase": "PAS",
+      "description": "Plazo para presentar recurso de apelación contra la Resolución Final.",
+      "citizen_action": "Presentar apelación sustentada dentro del plazo, si corresponde.",
+      "deadline_days": 15,
+      "deadline_type": "dias_habiles",
+      "next_stage": "sancion_firme",
+      "risk_level": "high",
+      "source": {
+        "file": "08-informacion_codigo_transito_sat_rag.md",
+        "page": null,
+        "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+      }
+    },
+    {
+      "id": "sancion_firme",
+      "name": "Sanción firme",
+      "phase": "PAS",
+      "description": "La sanción quedó firme. Si existe deuda pendiente, puede pasar a ejecución coactiva.",
+      "citizen_action": "Consultar el expediente y regularizar la deuda pendiente por canales oficiales.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "inicio_pec_rec",
+      "risk_level": "high",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      }
+    },
+    {
+      "id": "inicio_pec_rec",
+      "name": "Inicio del PEC y notificación de REC",
+      "phase": "PEC",
+      "description": "El procedimiento se inicia con la notificación de la Resolución de Ejecución Coactiva.",
+      "citizen_action": "Revisar inmediatamente la REC y el estado de la obligación.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "plazo_7_dias_habiles_rec",
+      "risk_level": "high",
+      "source": {
+        "file": "06-procedimiento-ejecucion-coactiva.pdf",
+        "page": 7,
+        "url": null
+      }
+    },
+    {
+      "id": "plazo_7_dias_habiles_rec",
+      "name": "Plazo de 7 días hábiles después de la REC",
+      "phase": "PEC",
+      "description": "Mandato de cumplimiento dentro de siete días hábiles desde la notificación.",
+      "citizen_action": "Atender el mandato y verificar opciones oficiales aplicables.",
+      "deadline_days": 7,
+      "deadline_type": "dias_habiles",
+      "next_stage": "medidas_cautelares",
+      "risk_level": "high",
+      "source": {
+        "file": "06-procedimiento-ejecucion-coactiva.pdf",
+        "page": 7,
+        "url": null
+      }
+    },
+    {
+      "id": "medidas_cautelares",
+      "name": "Medidas cautelares",
+      "phase": "PEC",
+      "description": "Vencido el plazo sin cumplimiento, el ejecutor puede disponer medidas cautelares.",
+      "citizen_action": "Consultar el expediente coactivo y atender la medida por canales oficiales.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": "captura_vehicular",
+      "risk_level": "critical",
+      "source": {
+        "file": "06-procedimiento-ejecucion-coactiva.pdf",
+        "page": 9,
+        "url": null
+      }
+    },
+    {
+      "id": "captura_vehicular",
+      "name": "Captura vehicular",
+      "phase": "PEC",
+      "description": "La ruta institucional muestra la captura del vehículo como posible forma de cobranza coactiva.",
+      "citizen_action": "Consultar la orden y el expediente inmediatamente.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": null,
+      "risk_level": "critical",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      }
+    },
+    {
+      "id": "retencion_bancaria",
+      "name": "Retención bancaria",
+      "phase": "PEC",
+      "description": "La retención puede recaer sobre fondos y valores en cuentas en poder de terceros.",
+      "citizen_action": "Consultar el expediente y la medida inmediatamente.",
+      "deadline_days": null,
+      "deadline_type": null,
+      "next_stage": null,
+      "risk_level": "critical",
+      "source": {
+        "file": "06-procedimiento-ejecucion-coactiva.pdf",
+        "page": 15,
+        "url": null
+      }
+    }
+  ]
+}

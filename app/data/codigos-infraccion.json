@@ -1,0 +1,104 @@
+[
+  {
+    "codigo": "M01",
+    "tipo": "Muy grave",
+    "descripcion": "No detenerse al llegar a un cruce ferroviario a nivel o reiniciar la marcha sin comprobar que no se aproxima un tren o vehículo ferroviario.",
+    "porcentaje_uit": 12,
+    "monto_soles": null,
+    "puntos": null,
+    "aplica_descuento": false,
+    "medida_preventiva": null,
+    "responsable_solidario": true,
+    "source": {
+      "file": "05-01-reglamento.pdf",
+      "page": 29,
+      "url": null
+    },
+    "requires_manual_review": true
+  },
+  {
+    "codigo": "M03",
+    "tipo": "Muy grave",
+    "descripcion": "Circular en sentido contrario al tránsito autorizado.",
+    "porcentaje_uit": 12,
+    "monto_soles": null,
+    "puntos": null,
+    "aplica_descuento": false,
+    "medida_preventiva": null,
+    "responsable_solidario": true,
+    "source": {
+      "file": "05-01-reglamento.pdf",
+      "page": 29,
+      "url": null
+    },
+    "requires_manual_review": true
+  },
+  {
+    "codigo": "M42",
+    "tipo": "Muy grave",
+    "descripcion": "Conducir vehículos con licencia de conducir adulterada y/o falsificada.",
+    "porcentaje_uit": 24,
+    "monto_soles": null,
+    "puntos": null,
+    "aplica_descuento": false,
+    "medida_preventiva": "Retención del vehículo y retención de la licencia de conducir.",
+    "responsable_solidario": true,
+    "source": {
+      "file": "05-01-reglamento.pdf",
+      "page": 30,
+      "url": null
+    },
+    "requires_manual_review": true
+  },
+  {
+    "codigo": "G11",
+    "tipo": "Grave",
+    "descripcion": "No conducir por el carril del extremo derecho de la calzada un vehículo del servicio público de transporte de pasajeros o de carga, de desplazamiento lento o un vehículo automotor menor.",
+    "porcentaje_uit": 8,
+    "monto_soles": null,
+    "puntos": null,
+    "aplica_descuento": true,
+    "medida_preventiva": null,
+    "responsable_solidario": false,
+    "source": {
+      "file": "05-01-reglamento.pdf",
+      "page": 31,
+      "url": null
+    },
+    "requires_manual_review": true
+  },
+  {
+    "codigo": "G27",
+    "tipo": "Grave",
+    "descripcion": "Conducir un vehículo haciendo uso de teléfono celular, radio portátil o similar, o cualquier otro objeto que impida tener ambas manos sobre el volante de dirección.",
+    "porcentaje_uit": 8,
+    "monto_soles": null,
+    "puntos": null,
+    "aplica_descuento": true,
+    "medida_preventiva": null,
+    "responsable_solidario": true,
+    "source": {
+      "file": "05-01-reglamento.pdf",
+      "page": 31,
+      "url": null
+    },
+    "requires_manual_review": true
+  },
+  {
+    "codigo": "L01",
+    "tipo": "Leve",
+    "descripcion": "Abandonar el vehículo en lugares permitidos para estacionarse.",
+    "porcentaje_uit": 4,
+    "monto_soles": null,
+    "puntos": null,
+    "aplica_descuento": true,
+    "medida_preventiva": "Internamiento del vehículo.",
+    "responsable_solidario": false,
+    "source": {
+      "file": "05-01-reglamento.pdf",
+      "page": 32,
+      "url": null
+    },
+    "requires_manual_review": true
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Artículo 1260.- Ausencia de paraderos.",
+    "Artículo 127°.- Estacionamiento en zona rígida.",
+    "Artículo 128°.- Carriles exclusivos para giro a la izquierda.",
+    "Artículo 1290.- Preferencia de paso.",
+    "Artículo 130°.- Obligación de mantener puertas, capot y maletera cerradas.",
+    "Artículo 131°.- Obligación de contar con combustible.",
+    "Artículo 132°.- Prohibición de circular con motor apagado."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.67,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 37,
+  "ocr_characters": 2176
+}

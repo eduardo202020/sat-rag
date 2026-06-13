@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also missing words and phrases.",
+    "There are no apparent issues with the formatting of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of missing or incorrect characters, such as 'c) De 1 año' instead of 'c) De 1 año'.",
+    "The text contains several instances of missing or incorrect words, such as 'Conducir' instead of 'Conducir en estado de ebriedad'."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.93,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 91,
+  "ocr_characters": 1875
+}

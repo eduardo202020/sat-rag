@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several abbreviations and symbols that are not explained in the provided context. For example, 'MTC' could stand for 'Ministerio de Transportes y Comunicaciones', but it is not explicitly defined in the text.",
+    "The text mentions 'PNP' which stands for 'Policía Nacional del Perú', but it is not clear if this is a typo or an abbreviation. The text also mentions 'D.S.N° 003-2004-IN' and 'D.S.N° 004-2005-IN', which could be codes for specific laws or regulations, but they are not explained in the context of the text."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.96,
+  "model": "qwen-ocr-review",
+  "source_file": "05-04-reglamento.pdf",
+  "page": 1,
+  "ocr_characters": 2856
+}

@@ -1,0 +1,23 @@
+{
+  "quality": "low",
+  "issue_summary": "El texto está fragmentado y no se presenta de manera coherente.",
+  "suspicious_fragments": [
+    "M41a",
+    "M41b1",
+    "M41b2",
+    "M42",
+    "M43",
+    "M44",
+    "M45",
+    "M46",
+    "G01",
+    "G02",
+    "G03"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.77,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 7,
+  "ocr_characters": 2228
+}

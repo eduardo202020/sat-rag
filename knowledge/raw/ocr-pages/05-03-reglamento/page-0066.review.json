@@ -1,0 +1,19 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and contains errors in punctuation and capitalization.",
+    "There are no clear headings or subheadings to indicate the structure of the article.",
+    "The text is written in a mix of Spanish and English, which can make it difficult for OCR software to accurately transcribe."
+  ],
+  "suspicious_fragments": [
+    "carezca de prioridad de paso o que cometió una infracción relacionada con la producción del mismo,",
+    "Artículo 274°.- Accidentes de tránsito con daños personales y/o materiales.",
+    "Artículo 275°.- Obligaciones del conductor implicado en un accidente de tránsito."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.51,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 66,
+  "ocr_characters": 2267
+}

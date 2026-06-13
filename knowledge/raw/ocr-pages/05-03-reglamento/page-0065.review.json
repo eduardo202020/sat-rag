@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and does not provide a clear definition of the terms used.",
+    "There are no apparent issues with palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "suspicious_fragments": [
+    "The text is incomplete and does not provide a clear definition of the terms used.",
+    "There are no apparent issues with palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.0,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 65,
+  "ocr_characters": 2077
+}

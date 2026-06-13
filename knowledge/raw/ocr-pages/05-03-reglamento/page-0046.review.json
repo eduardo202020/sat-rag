@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also some words missing or incorrectly spelled.",
+    "There are no apparent issues with the formatting of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of missing or incorrectly spelled words, such as 'vías', 'carriles', 'circuación', 'derecho de vía', 'berma', 'separador', 'jardín', 'vía no previstas', 'circulación vehicular', 'intersección no regulada', 'vehículos que llega a una intersección no regulada', 'vehículos que la estén cruzando', 'vehículos que circulen por dicha vía', 'calzada de la vía preferencial', 'vía preferencial', 'vehículo que hubiere ingresado primero a la intersección', 'vehículo que circula por ella respecto al que intenta ingresar', 'intersecciones en \"T\" o similares donde no existan señales de \"PARE\" o"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 3.54,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 46,
+  "ocr_characters": 1962
+}

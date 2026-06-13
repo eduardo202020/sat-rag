@@ -1,0 +1,15 @@
+{
+  "quality": "high",
+  "issues": [
+    "None detected"
+  ],
+  "suspicious_fragments": [
+    "None detected"
+  ],
+  "requires_manual_review": false,
+  "review_seconds": 1.04,
+  "model": "qwen-ocr-review",
+  "source_file": "03- ley del procedimiento administrativo general.pdf",
+  "page": 2,
+  "ocr_characters": 3410
+}

@@ -1,0 +1,18 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also some words missing or incorrectly spelled.",
+    "There are no apparent issues with the formatting of the text."
+  ],
+  "suspicious_fragments": [
+    "a) Vías o carriles para circulación exclusiva u obligatoria.",
+    "b) Sentidos de tránsito diferenciados o exclusivos para una vía determinada en diferentes horarios o fechas y producir los desvíos pertinentes.",
+    "c) Estacionamiento alternado u otra modalidad, según lugar, forma o fiscalización."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.12,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 36,
+  "ocr_characters": 1827
+}

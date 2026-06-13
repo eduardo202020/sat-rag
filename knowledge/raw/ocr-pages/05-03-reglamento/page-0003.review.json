@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and does not provide a clear context for the changes being made to the Reglamento Nacional de Tránsito.",
+    "There are no apparent issues with palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "suspicious_fragments": [
+    "The text is incomplete and does not provide a clear context for the changes being made to the Reglamento Nacional de Tránsito.",
+    "There are no apparent issues with palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.34,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 3,
+  "ocr_characters": 1937
+}

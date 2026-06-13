@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and does not provide clear information about the content of Article 169°.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "Article 167°.- Establecimiento de otros límites de velocidad. Artículo 168°.- Señales requeridas para disminuir la velocidad.",
+    "Artículo 169°.- Adelantamiento en vías de dos carriles con tránsito en doble sentido."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.07,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 44,
+  "ocr_characters": 1944
+}

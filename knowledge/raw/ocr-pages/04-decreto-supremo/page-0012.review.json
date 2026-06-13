@@ -1,0 +1,10 @@
+{
+  "quality": "low",
+  "raw": "{\n  \"quality\": \"low\",\n  \"issue_summary\": \"El texto está fragmentado y no se presenta de manera coherente.\",\n  \"suspicious_fragments\": [\"Aplicación del régimen de infracciones y sanciones establecidos en los Reglamentos Nacionales\", \"Las sanciones y medidas administrativas aplicables a través del Procedimiento Administrativo Sancionador Especial de Tramitación Sumaria en materia de transporte y tránsito terrestre, así como de sus servicios complementarios, son las previstas en el régimen de infracciones de los Reglamentos Nacionales aprobados en el marco de la Ley N° 27181, Ley General de Transporte y Tránsito Terrestre; la Ley N° 29237, Ley que crea el Sistema Nacional de Inspecciones Técnicas Vehiculares; la Ley N° 29005, Ley que establece los lineamientos generales para el funcionamiento de las Escuelas de Conductores y la Ley N° 28256, Ley que regula el Transporte Terrestre de Materiales y Residuos Peligrosos.",
+  "requires_manual_review": true,
+  "review_seconds": 4.08,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 12,
+  "ocr_characters": 1622
+}

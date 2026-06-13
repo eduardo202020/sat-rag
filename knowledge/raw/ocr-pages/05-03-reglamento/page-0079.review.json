@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and contains errors.",
+    "There are missing words and phrases.",
+    "The formatting of the text is inconsistent."
+  ],
+  "suspicious_fragments": [],
+  "requires_manual_review": true,
+  "review_seconds": 1.08,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 79,
+  "ocr_characters": 2200
+}

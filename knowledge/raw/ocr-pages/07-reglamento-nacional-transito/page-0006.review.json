@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of the word 'M37', which may be a placeholder for a specific section or rule in the regulation. However, without additional context, it is difficult to determine if this is intentional or not.",
+    "The text also contains several instances of the word 'Licencia', which may refer to a license or permit required for driving. However, without additional context, it is difficult to determine if this is relevant to the specific regulation being discussed."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.26,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 6,
+  "ocr_characters": 1924
+}

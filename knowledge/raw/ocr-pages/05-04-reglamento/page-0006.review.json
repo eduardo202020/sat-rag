@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Simplificación del procedimiento sancionador",
+    "Igualmente, se pretende dotar a las municipalidades provinciales de herramientas informáticas más eficaces para consolidar la información de los infractores al tránsito y poder contar con la misma a nivel nacional"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.82,
+  "model": "qwen-ocr-review",
+  "source_file": "05-04-reglamento.pdf",
+  "page": 6,
+  "ocr_characters": 2941
+}

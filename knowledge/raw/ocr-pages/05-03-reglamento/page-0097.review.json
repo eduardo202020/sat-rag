@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "utilizar el carril de giro a la izquierda para continuar la marcha en cualquier dirección que no sea la específicamente señalada"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.3,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 97,
+  "ocr_characters": 1711
+}

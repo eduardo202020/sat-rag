@@ -1,0 +1,18 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Conducir un vehículo cuyas características y condiciones técnicas hayan sido modificadas, alteradas o) agregadas, atentando contra la seguridad de los usuarios",
+    "Grave",
+    "Multa 8% UIT",
+    "Retención vehículo del"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.69,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 99,
+  "ocr_characters": 1842
+}

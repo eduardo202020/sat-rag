@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Total de accidentes (Perú)"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 0.9,
+  "model": "qwen-ocr-review",
+  "source_file": "05-04-reglamento.pdf",
+  "page": 3,
+  "ocr_characters": 884
+}

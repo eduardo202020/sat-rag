@@ -1,0 +1,21 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Artículo 183°.- Preferencia de paso al ingreso o salida de una vía.",
+    "Artículo 184°.- Derecho de paso en al reinicio de la marcha o cambio de dirección o de sentido de circulación.",
+    "Artículo 185°.- Derecho de paso de los vehículos de emergencia y vehículos oficiales.",
+    "Artículo 186°.- Preferencia de paso de los peatones.",
+    "Artículo 187°.- Preferencia de paso en vías con pendiente.",
+    "Artículo 188°.- Preferencia de paso en puentes, túneles o calzadas especiales.",
+    "Artículo 189°.- Derecho de paso en zonas rurales."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 3.29,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 47,
+  "ocr_characters": 2369
+}

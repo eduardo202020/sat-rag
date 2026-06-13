@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas",
+    "Líneas desordenadas"
+  ],
+  "suspicious_fragments": [
+    "Artículo 259°.- Inscripción vehicular.",
+    "Artículo 260°.- Tarjeta de Identificación Vehicular."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.39,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 63,
+  "ocr_characters": 2040
+}

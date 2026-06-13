@@ -1,0 +1,18 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also some words that are not recognized as valid English characters.",
+    "There are no apparent issues with the formatting of the text, such as missing or extra lines.",
+    "The text does not appear to be too short or repetitive."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of non-English characters and words that do not seem to fit the context. For example, 'Policía Nacional del Perú' appears twice in the text, but it is unclear why this is the case.",
+    "There are also some instances where the text does not make sense or is grammatically incorrect. For example, 'El vehículo permanecerá en ese lugar por un lapso máximo de veinticuatro (24) horas' could be rephrased as 'The vehicle will remain in that location for a maximum of twenty-four hours.'"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 3.19,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 82,
+  "ocr_characters": 2827
+}

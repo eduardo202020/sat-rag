@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and contains errors in punctuation and capitalization.",
+    "There are no clear issues with the formatting of the text."
+  ],
+  "suspicious_fragments": [
+    "The text is cut off at the end. The last sentence is not fully visible.",
+    "The text does not seem to be coherent or legible due to the incomplete sentences and errors in punctuation and capitalization."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.56,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 30,
+  "ocr_characters": 1948
+}

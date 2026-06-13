@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also missing words and phrases.",
+    "There are no apparent issues with the formatting of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of missing or incorrect characters, such as 'para', 'estadísticas', 'debería', etc."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.5,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 68,
+  "ocr_characters": 1926
+}

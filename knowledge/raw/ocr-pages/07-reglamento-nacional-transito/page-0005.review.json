@@ -1,0 +1,18 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also some characters that do not appear to be part of the original text.",
+    "There are no apparent issues with the formatting or structure of the text.",
+    "The text does not seem to have any obvious spelling errors."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of what appears to be a URL, which may indicate that it was extracted from an online source. However, without additional context, it is difficult to determine if this is relevant or not.",
+    "There are also some instances where the text seems to be cut off or incomplete, which could indicate that it was not properly transcribed."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.44,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 5,
+  "ocr_characters": 2321
+}

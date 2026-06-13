@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ocr_quality_review",
+    "severity": "high",
+    "files": [
+      "03- ley del procedimiento administrativo general.pdf",
+      "04-decreto_supremo.pdf",
+      "05-03-reglamento.pdf",
+      "05-04-reglamento.pdf",
+      "07-reglamento-nacional-transito.pdf"
+    ],
+    "reason": "OCR completado con Tesseract y revisado localmente por LM Studio. Calidad por página: {\"high\": 12, \"low\": 134, \"medium\": 1}. Las páginas low/unknown y toda regla legal extraída requieren contraste con el PDF original."
+  },
+  {
+    "id": "duplicate_source",
+    "severity": "low",
+    "files": [
+      "02-02LEY GENERAL DE TRANSPORTE Y Transporte terrestre.pdf"
+    ],
+    "reason": "Duplicado binario exacto de 02-LEY GENERAL DE TRANSPORTE Y Transporte terrestre.pdf."
+  },
+  {
+    "id": "partial_infraction_table",
+    "severity": "high",
+    "files": [
+      "05-01-reglamento.pdf",
+      "app/data/codigos-infraccion.json"
+    ],
+    "reason": "La tabla es compleja, antigua y extraída desde un diseño de dos columnas. Solo se publicó un subconjunto verificable; validar vigencia, puntos, medidas y tabla completa."
+  },
+  {
+    "id": "route_ambiguities",
+    "severity": "high",
+    "files": [
+      "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+      "app/data/reglas-plazos.json"
+    ],
+    "reason": "La ruta muestra 5 días y prórroga de 5 días para reclamo contra el informe, pero no explicita tipo de día ni punto inicial."
+  },
+  {
+    "id": "missing_channel_urls",
+    "severity": "medium",
+    "files": [
+      "09-ENLACES DE LA PLATAFORMA DIGITAL DEL SAT.pdf",
+      "app/data/canales-sat.json"
+    ],
+    "reason": "SmartSAT aparece sin URL. WhatSAT no aparece en los documentos procesados. La URL estable de Agencia Virtual debe validarse."
+  },
+  {
+    "id": "legal_currency",
+    "severity": "high",
+    "files": [
+      "02-02LEY GENERAL DE TRANSPORTE Y Transporte terrestre.pdf",
+      "02-LEY GENERAL DE TRANSPORTE Y Transporte terrestre.pdf",
+      "03- ley del procedimiento administrativo general.pdf",
+      "04-decreto_supremo.pdf",
+      "05-01-reglamento.pdf",
+      "05-02-reglamento.pdf",
+      "05-03-reglamento.pdf",
+      "05-04-reglamento.pdf",
+      "06-procedimiento-ejecucion-coactiva.pdf",
+      "07-reglamento-nacional-transito.pdf"
+    ],
+    "reason": "Validar vigencia normativa antes de usar reglas en producción; varias fuentes contienen textos y modificaciones históricas."
+  }
+]

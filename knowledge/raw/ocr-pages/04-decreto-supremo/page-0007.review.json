@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR. There are also some characters that do not appear to be part of the original text.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of characters that do not appear to be part of the original text, such as '«', '»', and '…'.",
+    "The text is not well-organized and does not follow a clear structure or format."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.85,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 7,
+  "ocr_characters": 1990
+}

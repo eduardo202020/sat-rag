@@ -1,0 +1,11 @@
+{
+  "quality": "high",
+  "issues": [],
+  "suspicious_fragments": [],
+  "requires_manual_review": false,
+  "review_seconds": 0.83,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 9,
+  "ocr_characters": 3001
+}

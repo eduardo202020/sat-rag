@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are missing words and phrases in the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of missing or incomplete words, such as 'volante de dirección', 'conductor debe conducir con ambas manos', 'el vehículo esté detenido o estacionado'"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.64,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 31,
+  "ocr_characters": 2062
+}

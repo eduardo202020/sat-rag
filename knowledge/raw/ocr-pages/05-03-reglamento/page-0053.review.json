@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor quality OCR.",
+    "There are no apparent issues with the transcription itself, but the formatting and structure of the text make it difficult to read.",
+    "The text contains several instances of characters that do not appear in the original PDF, such as '¿' and '¡'"
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of characters that do not appear in the original PDF, such as '¿' and '¡'"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.89,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 53,
+  "ocr_characters": 2308
+}

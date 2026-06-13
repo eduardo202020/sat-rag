@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Artículo 171°.- Prohibiciones para adelantar.",
+    "Artículo 172°.- Adelantamiento en caminos angostos.",
+    "Artículo 173°.- Adelantamiento en vías de dos carriles con tránsito en un solo sentido."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.69,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 45,
+  "ocr_characters": 1566
+}

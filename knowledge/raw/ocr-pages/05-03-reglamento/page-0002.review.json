@@ -1,0 +1,13 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and lacks context.",
+    "There are no clear issues or suspicious fragments in the provided text."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 0.97,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 2,
+  "ocr_characters": 2359
+}

@@ -1,0 +1,19 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Aplicación de disposiciones para que los vehículos tengan la salida del tubo de escape sobre el lado izquierdo.",
+    "Aplicación de medidas preventivas a los peatones.",
+    "Aplicación de las disposiciones sobre inspecciones técnicas.",
+    "Exigencia de cinturones de seguridad en vehículos menores de tres ruedas.",
+    "Disposiciones sobre condiciones, requisitos y costos administrativos para el otorgamiento de autorizaciones para el uso de lunas o vidrios oscurecidos o polarizados."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.49,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 88,
+  "ocr_characters": 2306
+}

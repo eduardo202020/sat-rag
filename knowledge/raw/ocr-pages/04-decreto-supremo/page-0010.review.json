@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is not legible due to poor OCR quality.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text contains several instances of characters that do not appear to belong in a standard English alphabet, such as '¿', '¡', and '…'"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.53,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 10,
+  "ocr_characters": 2816
+}

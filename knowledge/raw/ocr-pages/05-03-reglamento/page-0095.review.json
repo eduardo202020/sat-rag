@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Conducir vehículos estando la| Muy grave |Multa 24% UIT | Retención del licencia de conducir retenida, Y: Vehiculo y suspendida o cancelada o a. Cancelación | Retención de estando inhabilitado para de la licencia la Licencia de obtener licencia de conducir de conducir e | Conducir inhabilitación para obtener nueva licencia de conducir por 3 años, si ésta estuviere suspendida; o b. Cancelación de la licencia de conducir e inhabilitación definitiva para obtener nueva licencia de conducir, si la licencia estuviere cancelada o el conductor inhabilitado"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.87,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 95,
+  "ocr_characters": 1723
+}

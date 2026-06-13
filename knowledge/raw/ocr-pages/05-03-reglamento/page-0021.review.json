@@ -1,0 +1,13 @@
+{
+  "quality": "low",
+  "issue_summary": "El texto está fragmentado y no se presenta de manera coherente.",
+  "suspicious_fragments": [
+    "máximo tres fragmentos breves"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.11,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 21,
+  "ocr_characters": 2205
+}

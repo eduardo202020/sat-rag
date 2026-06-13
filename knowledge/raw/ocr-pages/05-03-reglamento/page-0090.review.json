@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "M. 1 |No detenerse al llegar a un| Muy grave | Multa 12% UIT",
+    "M. 5 |Alterar, mutilar, remover o|Muy grave | Multa 12% UIT"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.49,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 90,
+  "ocr_characters": 1604
+}

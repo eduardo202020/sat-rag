@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and contains errors in punctuation and capitalization.",
+    "There are no clear breaks between paragraphs or sections of the text."
+  ],
+  "suspicious_fragments": [
+    "The text appears to be a mix of Spanish and English, with some words and phrases that do not make sense in either language. The text also contains abbreviations and acronyms that are not defined.",
+    "There is no clear indication of the context or purpose of the text."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.77,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 83,
+  "ocr_characters": 1756
+}

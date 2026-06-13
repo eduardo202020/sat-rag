@@ -1,0 +1,168 @@
+{
+  "version": "1.0",
+  "discounts": [
+    {
+      "id": "descuento_83",
+      "percentage": 83,
+      "payable_percentage": 17,
+      "deadline_days": 5,
+      "deadline_type": "dias_habiles",
+      "starts_from": "dia_siguiente_imposicion_o_notificacion",
+      "description": "Descuento del 83% dentro de los cinco días hábiles, cuando el código no está excluido.",
+      "excluded_codes": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M12",
+        "M16",
+        "M17",
+        "M20",
+        "M21",
+        "M23",
+        "M27",
+        "M28",
+        "M29",
+        "M31",
+        "M32",
+        "M42"
+      ],
+      "source": {
+        "file": "08-informacion_codigo_transito_sat_rag.md",
+        "page": null,
+        "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+      }
+    },
+    {
+      "id": "descuento_67",
+      "percentage": 67,
+      "payable_percentage": 33,
+      "deadline_days": null,
+      "deadline_type": "rango_dias_habiles",
+      "starts_from": "sexto_dia_habil",
+      "ends_at": "ultimo_dia_habil_previo_notificacion_resolucion_sancion",
+      "description": "Descuento del 67% desde el sexto día hábil hasta el último día hábil previo a la notificación de la Resolución de Sanción.",
+      "excluded_codes": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M12",
+        "M16",
+        "M17",
+        "M20",
+        "M21",
+        "M23",
+        "M27",
+        "M28",
+        "M29",
+        "M31",
+        "M32",
+        "M42"
+      ],
+      "source": {
+        "file": "08-informacion_codigo_transito_sat_rag.md",
+        "page": null,
+        "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+      }
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "descargo_inicial",
+      "days": 5,
+      "type": "dias_habiles",
+      "starts_from": "dia_siguiente_imposicion_o_notificacion",
+      "description": "Plazo inicial para presentar descargo ante el SAT.",
+      "source": {
+        "file": "08-informacion_codigo_transito_sat_rag.md",
+        "page": null,
+        "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+      }
+    },
+    {
+      "id": "reclamo_informe",
+      "days": 5,
+      "type": null,
+      "starts_from": null,
+      "description": "La ruta PIT muestra un plazo de 5 días para reclamar contra el informe.",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      },
+      "requires_manual_review": true
+    },
+    {
+      "id": "prorroga_reclamo_informe",
+      "days": 5,
+      "type": null,
+      "starts_from": null,
+      "description": "La ruta PIT indica que se puede solicitar una prórroga de 5 días adicionales.",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      },
+      "requires_manual_review": true
+    },
+    {
+      "id": "apelacion_resolucion_final",
+      "days": 15,
+      "type": "dias_habiles",
+      "starts_from": "dia_siguiente_notificacion_resolucion_final",
+      "description": "Plazo indicado por SAT para apelar la Resolución Final.",
+      "source": {
+        "file": "08-informacion_codigo_transito_sat_rag.md",
+        "page": null,
+        "url": "https://www.sat.gob.pe/websitev9/TributosMultas/Papeletas/InformacionCodigodeTransito"
+      }
+    },
+    {
+      "id": "cumplimiento_rec",
+      "days": 7,
+      "type": "dias_habiles",
+      "starts_from": "notificacion_resolucion_ejecucion_coactiva",
+      "description": "Plazo de cumplimiento contenido en la Resolución de Ejecución Coactiva.",
+      "source": {
+        "file": "06-procedimiento-ejecucion-coactiva.pdf",
+        "page": 7,
+        "url": null
+      }
+    }
+  ],
+  "risk_rules": [
+    {
+      "id": "riesgo_coactivo",
+      "condition": "sancion_firme_y_deuda_pendiente",
+      "risk_level": "high",
+      "description": "Una sanción firme con deuda pendiente puede pasar a ejecución coactiva.",
+      "source": {
+        "file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
+        "page": 1,
+        "url": null
+      }
+    },
+    {
+      "id": "riesgo_medida_cautelar",
+      "condition": "rec_notificada_y_plazo_7_dias_habiles_vencido_sin_cumplimiento",
+      "risk_level": "critical",
+      "description": "Vencido el plazo de la REC sin cumplimiento, el ejecutor puede disponer medidas cautelares.",
+      "source": {
+        "file": "06-procedimiento-ejecucion-coactiva.pdf",
+        "page": 9,
+        "url": null
+      }
+    }
+  ]
+}

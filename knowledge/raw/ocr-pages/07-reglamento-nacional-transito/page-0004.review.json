@@ -1,0 +1,15 @@
+{
+  "quality": "low",
+  "issue_summary": "El texto está fragmentado y no se presenta de manera coherente.",
+  "suspicious_fragments": [
+    "Muy Grave",
+    "Muy Grave",
+    "Muy Grave"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.29,
+  "model": "qwen-ocr-review",
+  "source_file": "07-reglamento-nacional-transito.pdf",
+  "page": 4,
+  "ocr_characters": 2197
+}

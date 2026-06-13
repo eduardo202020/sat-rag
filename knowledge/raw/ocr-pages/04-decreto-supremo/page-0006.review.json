@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas",
+    "Caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "04-decreto_supremo.pdf",
+    "Página: 6"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 0.84,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 6,
+  "ocr_characters": 0
+}

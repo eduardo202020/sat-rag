@@ -1,0 +1,19 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and does not provide a clear definition of the terms used in the article.",
+    "There are no apparent issues with the formatting or structure of the text.",
+    "The text contains some repetitions and lacks proper punctuation."
+  ],
+  "suspicious_fragments": [
+    "Artículo 235°.- Características y condiciones técnicas de los vehículos. Artículo 2360.- Circulación de vehículos que excedan pesos y/o dimensiones máximas.",
+    "Artículo 237°.- Emisión de sustancias contaminantes. Artículo 238°.- Emisión de ruidos. Artículo 239°.- Prohibición o restricción a la circulación o estacionamiento de vehículos.",
+    "Artículo 240°.- Prohibiciones."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 3.0,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 56,
+  "ocr_characters": 2248
+}

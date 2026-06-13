@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and cut off at the end. The last sentence is not fully visible.",
+    "There are no apparent issues with palabras partidas or caracteres extraños."
+  ],
+  "suspicious_fragments": [
+    "The text appears to be a continuation of a previous section, but it is not clear what the original content was. There may be missing information due to the incomplete nature of the provided text.",
+    "There are no apparent issues with text that is too short or repetitive."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.87,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 27,
+  "ocr_characters": 2400
+}

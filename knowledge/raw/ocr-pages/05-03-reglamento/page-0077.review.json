@@ -1,0 +1,14 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and lacks context.",
+    "There are no clear indications of OCR defectuoso such as palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "suspicious_fragments": [],
+  "requires_manual_review": true,
+  "review_seconds": 1.33,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 77,
+  "ocr_characters": 1806
+}

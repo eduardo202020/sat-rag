@@ -1,0 +1,20 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas",
+    "Líneas desordenadas"
+  ],
+  "suspicious_fragments": [
+    "Artículo 111°.- (Derogado).",
+    "Artículo 1120°.- (Derogado).",
+    "Artículo 113°.- (Derogado).",
+    "Artículo 114°.- (Derogado).",
+    "Artículo 115°.- Infracciones y sanciones."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.87,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 35,
+  "ocr_characters": 1797
+}

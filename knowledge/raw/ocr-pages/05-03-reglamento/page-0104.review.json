@@ -1,0 +1,18 @@
+{
+  "quality": "low",
+  "issues": [
+    "Palabras partidas y caracteres extraños"
+  ],
+  "suspicious_fragments": [
+    "Abandonar el vehículo en lugares",
+    "Leve Multa 4% UIT",
+    "Internamiento permitidos para estacionarse del vehículo",
+    "L. 2 | Abrir o dejar abierta la puerta de un vehículo estacionado, dificultando la circulación vehicular"
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 1.76,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 104,
+  "ocr_characters": 2071
+}

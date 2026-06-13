@@ -1,0 +1,17 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and does not provide enough context for the OCR process.",
+    "There are no apparent issues with palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "suspicious_fragments": [
+    "The text appears to be a fragment of a larger document and does not provide enough context for the OCR process.",
+    "There are no apparent issues with palabras partidas, caracteres extraños, líneas desordenadas, texto demasiado corto o repeticiones."
+  ],
+  "requires_manual_review": true,
+  "review_seconds": 2.08,
+  "model": "qwen-ocr-review",
+  "source_file": "04-decreto_supremo.pdf",
+  "page": 1,
+  "ocr_characters": 2358
+}

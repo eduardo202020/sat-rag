@@ -1,0 +1,16 @@
+{
+  "quality": "low",
+  "issues": [
+    "The text is incomplete and lacks clarity in some sections.",
+    "There are no apparent issues with the formatting or structure of the text."
+  ],
+  "suspicious_fragments": [
+    "The text appears to be cut off at the end, making it difficult to determine if there are any missing parts. The text also contains several abbreviations that are not defined in the provided context."
+  ],
+  "review_seconds": 1.4,
+  "model": "qwen-ocr-review",
+  "source_file": "05-03-reglamento.pdf",
+  "page": 15,
+  "ocr_characters": 2108,
+  "requires_manual_review": true
+}
