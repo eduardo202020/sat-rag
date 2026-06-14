@@ -5,7 +5,7 @@ Backend y base de conocimiento para Papeleta Clara. Este proyecto procesa docume
 Su objetivo es separar dos responsabilidades:
 
 - Reglas deterministicas: etapas, plazos, descuentos, riesgos, canales y acciones.
-- Explicaciones con contexto: busqueda sobre documentos procesados y diagnostico claro con fuentes.
+- Explicaciones con contexto: busqueda sobre documentos procesados y diagnostico ciudadano con fuentes.
 
 La informacion es orientativa y debe validarse con el expediente y canales oficiales antes de usarse en produccion.
 
@@ -29,7 +29,7 @@ Estado del procesamiento actual:
 | Fuentes unicas | 13 |
 | Chunks RAG | 415 |
 | PDFs recuperados por OCR | 5 |
-| Casos de prueba | 4 |
+| Casos de prueba | 5 |
 | Tabla de infracciones | Parcial, requiere validacion manual |
 
 Los reportes principales estan en:
@@ -99,16 +99,35 @@ Algunos enlaces o canales requieren validacion manual antes de considerarse defi
 
 ### Expone casos de prueba
 
-`app/data/casos-demo.json` contiene cuatro casos no reales para validar el flujo:
+`app/data/casos-demo.json` contiene cinco casos no reales para validar el flujo. Las fechas de emision se calculan dinamicamente con `issue_days_ago` y zona horaria `America/Lima`, para que la demo siempre muestre casos de ayer, hace 5 dias y hace 10 dias sin editar datos a mano.
 
-| Caso | Placa | Codigo | Situacion |
-|---|---|---|---|
-| `demo-g11-descuento` | `DEM001` | `G11` | Plazo inicial, descuento disponible |
-| `demo-g27-plazo-proximo` | `DEM002` | `G27` | Plazo inicial proximo a vencer |
-| `demo-m03-sancion-firme` | `DEM003` | `M03` | Sancion firme |
-| `demo-m42-riesgo-coactivo` | `DEM004` | `M42` | Riesgo coactivo/REC |
+| Caso | Placa | Codigo | Fecha demo | Situacion |
+|---|---|---|---|---|
+| `demo-g11-descuento` | `DEM001` | `G11` | Ayer | Plazo inicial, descuento del 83% disponible |
+| `demo-g27-plazo-proximo` | `DEM002` | `G27` | Hace 5 dias | Plazo inicial proximo a vencer |
+| `demo-m03-sancion-firme` | `DEM003` | `M03` | Hace 10 dias | Sancion firme, codigo sin descuento |
+| `demo-g27-segunda-ventana` | `DEM005` | `G27` | Hace 10 dias | Descuento menor del 67% |
+| `demo-m42-riesgo-coactivo` | `DEM004` | `M42` | Hace 10 dias | REC/coactiva, riesgo critico |
 
 Estos casos permiten probar rutas diferentes sin usar datos personales reales.
+
+Todas las papeletas demo devuelven una evidencia fotografica mock con `image_asset: demo-papeleta-g11`. La app usa ese identificador para mostrar la fotopapeleta de prueba y validar el flujo de revision de evidencia.
+
+### Genera "Entender mi situacion"
+
+El endpoint `POST /diagnostico-claro` alimenta la pantalla "Entender mi situacion" de `satApp`. La respuesta no se limita a devolver la etapa tecnica: traduce el caso a lenguaje ciudadano para personas que no conocen los procedimientos del SAT.
+
+La respuesta incluye:
+
+- que registro la papeleta, con una traduccion simple para codigos demo como `G11`, `G27`, `M03` y `M42`;
+- placa, numero de papeleta, monto base y etapa actual;
+- dias calendario y dias habiles transcurridos;
+- descuento aplicable hoy: 83%, 67% o sin beneficio;
+- monto estimado a pagar y ahorro aproximado;
+- riesgos concretos si no se actua: perdida de descuento, Resolucion de Sancion, cobranza coactiva, captura vehicular o retencion bancaria;
+- acciones disponibles y fuentes usadas.
+
+Este endpoint mantiene un disclaimer orientativo: sirve para comprender y decidir el siguiente paso, pero debe contrastarse con el expediente y canales oficiales.
 
 ### Sirve una API para la app movil
 
@@ -133,7 +152,7 @@ Actualmente expone:
 | `GET` | `/glossary/{term}` | Consultar definiciones simples |
 | `GET` | `/rules` | Reglas de plazos, descuentos y riesgos |
 | `GET` | `/rag/search?q=...` | Busqueda lexica sobre chunks |
-| `POST` | `/diagnostico-claro` | Diagnostico informativo de un caso |
+| `POST` | `/diagnostico-claro` | Explicacion ciudadana para "Entender mi situacion" |
 
 ### Simula una accion transaccional
 
@@ -223,7 +242,7 @@ Si la API no esta disponible, `satApp` conserva datos locales para que el protot
 Desde WSL/Linux:
 
 ```bash
-cd /home/eduardo/proyectos/sat/sat-rag
+cd /home/eduardo/proyectos/SatApp/sat-rag
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -236,6 +255,7 @@ Verificar:
 curl http://localhost:8000/health
 curl http://localhost:8000/cases
 curl http://localhost:8000/cases/demo-g11-descuento
+curl http://localhost:8000/cases/demo-g11-descuento/evidence
 curl "http://localhost:8000/rag/search?q=descuento&limit=3"
 ```
 
@@ -247,9 +267,15 @@ http://localhost:8000/docs
 
 Si se consume desde un telefono fisico, usar la IP LAN de la computadora en `satApp`, no `localhost`.
 
+Ejecutar pruebas:
+
+```bash
+.venv/bin/python -m pytest
+```
+
 ## Payloads utiles
 
-Diagnostico claro:
+Entender mi situacion:
 
 ```bash
 curl -X POST http://localhost:8000/diagnostico-claro \
@@ -357,6 +383,7 @@ Reglas recomendadas antes de usar datos reales:
 - No se calculan feriados ni vencimientos oficiales completos.
 - Algunas URLs institucionales requieren validacion.
 - La busqueda RAG todavia es lexica, no vectorial.
+- La fotopapeleta es compartida por todos los casos demo para validar UX, no es evidencia real de cada papeleta.
 - La simulacion transaccional solo cubre el descargo del caso G11.
 - La informacion no constituye asesoria legal ni reemplaza canales oficiales.
 
@@ -368,5 +395,6 @@ Reglas recomendadas antes de usar datos reales:
 - Mejorar calculo de dias habiles con feriados.
 - Validar URLs y canales SAT.
 - Ampliar simulador de acciones para apelacion, pago y regularizacion.
+- Añadir pagos y seguimiento simulado con mas estados persistentes.
 - Endurecer privacidad antes de usar datos reales.
-- Alinear la pantalla Resultado de `satApp` con las acciones generadas por este backend.
+- Incorporar feriados y reglas oficiales de computo cuando exista fuente validada.
