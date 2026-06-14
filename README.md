@@ -1,29 +1,53 @@
-# Papeleta Clara - sat-rag
+# sat-rag
 
-Backend y base de conocimiento para Papeleta Clara. Este proyecto procesa documentacion relacionada con papeletas de transito del SAT de Lima y la expone como datos estructurados, chunks RAG y una API FastAPI consumible por la app movil `satApp`.
+Backend, base de conocimiento y simulador de datos para SatApp.
 
-Su objetivo es separar dos responsabilidades:
+Este proyecto organiza informacion relacionada con papeletas de transito del SAT de Lima y la expone mediante una API FastAPI para que la app movil pueda mostrar casos, descuentos, lineas de tiempo, evidencia, canales y explicaciones en lenguaje ciudadano.
 
-- Reglas deterministicas: etapas, plazos, descuentos, riesgos, canales y acciones.
-- Explicaciones con contexto: busqueda sobre documentos procesados y diagnostico ciudadano con fuentes.
+La informacion actual es demostrativa y orientativa. No reemplaza el expediente oficial ni los canales institucionales del SAT.
 
-La informacion es orientativa y debe validarse con el expediente y canales oficiales antes de usarse en produccion.
+## Rol del proyecto
 
-## Que hace actualmente
+`sat-rag` separa la informacion estructurada de la interfaz movil:
 
-### Procesa conocimiento documental
+- Reglas deterministicas: plazos, descuentos, riesgos, etapas y acciones posibles.
+- Casos de prueba: papeletas ficticias para probar flujos sin usar datos personales reales.
+- Base documental: textos procesados, chunks RAG y reportes de revision.
+- API de consulta: endpoints para listar casos, revisar detalle, evidencia, seguimiento, reglas y canales.
+- Simulacion transaccional: registro de acciones de prueba, constancias y alertas persistidas en SQLite.
 
-El repositorio contiene fuentes institucionales y normativas transformadas en:
+SatApp consume esta informacion para que el usuario no tenga que entender terminos tecnicos del procedimiento sancionador. La app convierte los datos en pantallas simples: que paso, que fecha importa, si hay descuento, que puede hacer y como seguir.
 
-- texto crudo;
-- Markdown limpio;
-- chunks JSONL para busqueda RAG;
-- JSON estructurados para reglas y flujos;
-- reportes de calidad y revision manual.
+## Que alimenta en SatApp
 
-Estado del procesamiento actual:
+Actualmente este backend sirve o respalda estos flujos de la app:
 
-| Elemento | Estado |
+- `Mis casos`: listado de papeletas asociadas a los casos demo.
+- `Detalle del caso`: informacion principal de la papeleta, monto, placa, riesgo y etapa.
+- `Revisar evidencia`: evidencia de prueba para validar la experiencia de revision.
+- `Entender mi situacion`: explicacion ciudadana de por que se genero la papeleta y que significa.
+- `Linea de tiempo`: etapas, fechas y ventanas de descuento.
+- `Opciones y descuento`: acciones disponibles segun la etapa.
+- `Preparar descargo`: simulacion de envio de descargo con sustento adjunto.
+- `Seguimiento`: constancias, alertas y estado posterior a una accion.
+- `Consulta por voz`: puede usar el diagnostico y los datos del caso como contexto.
+
+El flujo de pago con Yape construido en SatApp es un prototipo local de interfaz. `sat-rag` todavia no procesa pagos reales ni confirma operaciones financieras.
+
+## Que no hace todavia
+
+- No se conecta a servicios reales del SAT.
+- No consulta papeletas reales por DNI, placa o codigo.
+- No procesa pagos reales.
+- No valida identidad real del usuario.
+- No reemplaza asesoria legal ni canales oficiales.
+- No calcula feriados oficiales completos para todos los vencimientos.
+
+## Estado de conocimiento
+
+El repositorio contiene documentacion procesada en texto limpio, JSON estructurado y chunks para busqueda.
+
+| Elemento | Estado actual |
 |---|---:|
 | Archivos procesados | 14 |
 | Fuentes unicas | 13 |
@@ -32,163 +56,166 @@ Estado del procesamiento actual:
 | Casos de prueba | 5 |
 | Tabla de infracciones | Parcial, requiere validacion manual |
 
-Los reportes principales estan en:
+Reportes utiles:
 
 - `knowledge/reports/processing-report.md`
 - `knowledge/reports/ocr-lmstudio-report.md`
 - `knowledge/structured/manual-review.json`
 
-### Define la ruta de una papeleta
+## Datos estructurados principales
 
-El archivo `app/data/flujo-pit.json` modela la ruta de una papeleta de infraccion de transito:
+Los datos que usa la API viven en `app/data/`:
 
-```text
-PIT emitida
--> Inicio del procedimiento sancionador
--> Plazo inicial de 5 dias habiles
--> Informe Final de Instruccion
--> Resolucion Final de Sancion
--> Apelacion
--> Sancion firme
--> Ejecucion coactiva
--> Medidas cautelares
-```
+- `flujo-pit.json`: ruta de una papeleta desde emision hasta etapas coactivas.
+- `reglas-plazos.json`: reglas de descuentos, plazos y riesgos.
+- `canales-sat.json`: canales SAT por tipo de accion.
+- `casos-demo.json`: casos ficticios para probar la app.
+- `codigos-infraccion.json`: codigos de infraccion disponibles para la demo.
+- `glosario.json`: terminos explicados en lenguaje simple.
+- `fuentes-oficiales.json`: referencias usadas como base documental.
 
-El flujo considera dos fases:
+## Casos de prueba
 
-- `PAS`: Procedimiento Administrativo Sancionador.
-- `PEC`: Procedimiento de Ejecucion Coactiva.
+Estos casos son ficticios y permiten recorrer distintos escenarios:
 
-Cada etapa puede incluir:
+| Caso | Placa | Codigo | Situacion |
+|---|---|---|---|
+| `demo-g11-descuento` | `DEM001` | `G11` | Plazo inicial con descuento de 83% disponible |
+| `demo-g27-plazo-proximo` | `DEM002` | `G27` | Plazo inicial proximo a vencer |
+| `demo-m03-sancion-firme` | `DEM003` | `M03` | Sancion firme, sin beneficio de descuento |
+| `demo-g27-segunda-ventana` | `DEM005` | `G27` | Segunda ventana de descuento de 67% |
+| `demo-m42-riesgo-coactivo` | `DEM004` | `M42` | Riesgo alto por etapa coactiva |
 
-- descripcion;
-- accion ciudadana sugerida;
-- plazo;
-- tipo de plazo;
-- riesgo;
-- siguiente etapa;
-- fuente documental.
+Las fechas demo se calculan de forma relativa con `issue_days_ago` y zona horaria `America/Lima`, para que sigan siendo utiles sin editar el archivo cada dia.
 
-### Modela descuentos, plazos y riesgos
+## API disponible
 
-El archivo `app/data/reglas-plazos.json` contiene reglas extraidas de la documentacion procesada:
-
-- descuento de 83%;
-- descuento de 67%;
-- codigos excluidos de descuento;
-- plazo inicial para descargo;
-- plazo de apelacion;
-- plazo asociado a Resolucion de Ejecucion Coactiva;
-- reglas de riesgo coactivo y medidas cautelares.
-
-Estas reglas se deben usar de forma deterministica. No deben ser inventadas por un modelo generativo.
-
-### Relaciona acciones con canales oficiales
-
-El archivo `app/data/canales-sat.json` mapea necesidades ciudadanas y acciones con canales SAT:
-
-- Consultas en Linea.
-- Pagos en Linea.
-- Mesa de Partes Digital.
-- Agencia Virtual SAT.
-- Estado de Expedientes de Transito.
-- Alerta Pitazo.
-- SmartSAT.
-
-Algunos enlaces o canales requieren validacion manual antes de considerarse definitivos.
-
-### Expone casos de prueba
-
-`app/data/casos-demo.json` contiene cinco casos no reales para validar el flujo. Las fechas de emision se calculan dinamicamente con `issue_days_ago` y zona horaria `America/Lima`, para que la demo siempre muestre casos de ayer, hace 5 dias y hace 10 dias sin editar datos a mano.
-
-| Caso | Placa | Codigo | Fecha demo | Situacion |
-|---|---|---|---|---|
-| `demo-g11-descuento` | `DEM001` | `G11` | Ayer | Plazo inicial, descuento del 83% disponible |
-| `demo-g27-plazo-proximo` | `DEM002` | `G27` | Hace 5 dias | Plazo inicial proximo a vencer |
-| `demo-m03-sancion-firme` | `DEM003` | `M03` | Hace 10 dias | Sancion firme, codigo sin descuento |
-| `demo-g27-segunda-ventana` | `DEM005` | `G27` | Hace 10 dias | Descuento menor del 67% |
-| `demo-m42-riesgo-coactivo` | `DEM004` | `M42` | Hace 10 dias | REC/coactiva, riesgo critico |
-
-Estos casos permiten probar rutas diferentes sin usar datos personales reales.
-
-Todas las papeletas demo devuelven una evidencia fotografica mock con `image_asset: demo-papeleta-g11`. La app usa ese identificador para mostrar la fotopapeleta de prueba y validar el flujo de revision de evidencia.
-
-### Genera "Entender mi situacion"
-
-El endpoint `POST /diagnostico-claro` alimenta la pantalla "Entender mi situacion" de `satApp`. La respuesta no se limita a devolver la etapa tecnica: traduce el caso a lenguaje ciudadano para personas que no conocen los procedimientos del SAT.
-
-La respuesta incluye:
-
-- que registro la papeleta, con una traduccion simple para codigos demo como `G11`, `G27`, `M03` y `M42`;
-- placa, numero de papeleta, monto base y etapa actual;
-- dias calendario y dias habiles transcurridos;
-- descuento aplicable hoy: 83%, 67% o sin beneficio;
-- monto estimado a pagar y ahorro aproximado;
-- riesgos concretos si no se actua: perdida de descuento, Resolucion de Sancion, cobranza coactiva, captura vehicular o retencion bancaria;
-- acciones disponibles y fuentes usadas.
-
-Este endpoint mantiene un disclaimer orientativo: sirve para comprender y decidir el siguiente paso, pero debe contrastarse con el expediente y canales oficiales.
-
-### Sirve una API para la app movil
-
-La API esta implementada en `api/main.py` con FastAPI. Carga los JSON y chunks al iniciar, sin requerir una base de datos externa.
-
-Actualmente expone:
+La API esta implementada en `api/main.py` con FastAPI.
 
 | Metodo | Endpoint | Uso |
 |---|---|---|
-| `GET` | `/health` | Estado del servicio |
-| `GET` | `/cases` | Lista de casos agregados para la app |
-| `GET` | `/cases/{case_id}` | Caso, journey, timeline, opciones y checklist |
-| `GET` | `/cases/{case_id}/evidence` | Evidencia de prueba del caso |
-| `GET` | `/cases/{case_id}/tracking` | Seguimiento, constancias y alertas |
-| `POST` | `/cases/{case_id}/actions` | Registrar una accion simulada |
-| `GET` | `/submissions/{submission_id}` | Consultar constancia generada |
-| `GET` | `/alerts` | Listar alertas persistidas |
-| `POST` | `/demo/reset` | Reiniciar estado transaccional de prueba |
-| `GET` | `/infractions/{code}` | Consultar codigo de infraccion normalizado |
-| `GET` | `/channels` | Listar canales SAT |
-| `GET` | `/channels?action=...` | Buscar canal por accion |
-| `GET` | `/glossary/{term}` | Consultar definiciones simples |
-| `GET` | `/rules` | Reglas de plazos, descuentos y riesgos |
-| `GET` | `/rag/search?q=...` | Busqueda lexica sobre chunks |
-| `POST` | `/diagnostico-claro` | Explicacion ciudadana para "Entender mi situacion" |
+| `GET` | `/health` | Verifica que el servicio este activo |
+| `GET` | `/cases` | Lista casos agregados para la app |
+| `GET` | `/cases/{case_id}` | Devuelve detalle, timeline, opciones y checklist |
+| `GET` | `/cases/{case_id}/evidence` | Devuelve evidencia de prueba |
+| `GET` | `/cases/{case_id}/tracking` | Devuelve seguimiento, constancias y alertas |
+| `POST` | `/cases/{case_id}/actions` | Registra una accion simulada |
+| `GET` | `/submissions/{submission_id}` | Consulta una constancia simulada |
+| `GET` | `/alerts` | Lista alertas persistidas |
+| `POST` | `/demo/reset` | Reinicia el estado transaccional demo |
+| `GET` | `/infractions/{code}` | Consulta un codigo de infraccion |
+| `GET` | `/channels` | Lista canales SAT |
+| `GET` | `/channels?action=...` | Busca canal por accion |
+| `GET` | `/glossary/{term}` | Consulta definiciones simples |
+| `GET` | `/rules` | Devuelve reglas de plazos, descuentos y riesgos |
+| `GET` | `/rag/search?q=...` | Busca sobre chunks documentales |
+| `POST` | `/diagnostico-claro` | Genera una explicacion ciudadana del caso |
 
-### Simula una accion transaccional
+Swagger local:
 
-El backend incluye una simulacion inicial para el caso `demo-g11-descuento`:
+```text
+http://localhost:8000/docs
+```
 
-1. La app presenta un descargo.
-2. La API redacta datos sensibles de la narrativa.
-3. Se genera una constancia ficticia.
-4. El estado del journey cambia a etapa posterior.
-5. Se pueden consultar tracking y alertas.
+## Ejecutar localmente
 
-La persistencia se guarda en:
+Desde WSL/Linux:
+
+```bash
+cd /home/eduardo/proyectos/sat/sat-rag
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Verificar:
+
+```bash
+curl http://localhost:8000/health
+curl http://localhost:8000/cases
+curl http://localhost:8000/cases/demo-g11-descuento
+curl http://localhost:8000/cases/demo-g11-descuento/evidence
+curl "http://localhost:8000/rag/search?q=descuento&limit=3"
+```
+
+Si SatApp corre en un telefono fisico, no uses `localhost` dentro de la app. Usa la IP LAN de la computadora:
+
+```bash
+EXPO_PUBLIC_SAT_API_URL=http://IP_DE_TU_PC:8000
+```
+
+## Pruebas
+
+```bash
+cd /home/eduardo/proyectos/sat/sat-rag
+source .venv/bin/activate
+python -m pytest
+```
+
+## Payloads utiles
+
+Diagnostico ciudadano:
+
+```bash
+curl -X POST http://localhost:8000/diagnostico-claro \
+  -H "Content-Type: application/json" \
+  -d '{
+    "caseId": "demo-g11-descuento",
+    "userNarrativeTranscript": "Tengo una papeleta G11 y quiero saber que puedo hacer",
+    "queryDate": "2026-06-14"
+  }'
+```
+
+Registrar descargo simulado:
+
+```bash
+curl -X POST http://localhost:8000/cases/demo-g11-descuento/actions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "action": "presentar_descargo",
+    "userStatement": "No estoy de acuerdo con la papeleta y solicito revision de la evidencia.",
+    "checklist": [
+      "Copia de la papeleta o resolucion",
+      "Documento de identidad",
+      "Evidencia o sustento"
+    ],
+    "attachments": ["sustento-descargo.pdf"]
+  }'
+```
+
+Reiniciar simulacion:
+
+```bash
+curl -X POST http://localhost:8000/demo/reset
+```
+
+## Persistencia demo
+
+El backend usa SQLite para guardar acciones simuladas, constancias y alertas:
 
 ```text
 data/sat_demo.db
 ```
 
-Este simulador permite mostrar una historia completa durante una demostracion.
+Este archivo permite mostrar continuidad durante una demostracion. No debe tratarse como almacenamiento productivo.
 
-## Acciones disponibles por etapa
+## Regenerar conocimiento
 
-La API determina opciones segun la etapa actual del caso:
+Cuando cambien las fuentes o se agreguen documentos:
 
-| Etapa | Acciones principales |
-|---|---|
-| `inicio_pas` | consultar papeleta, presentar descargo, pagar |
-| `plazo_inicial_5_dias` | presentar descargo, pagar, consultar expediente |
-| `emision_informe_ifi` | consultar expediente, dar seguimiento |
-| `notificacion_informe` | presentar reclamo, consultar expediente |
-| `resolucion_final_sancion` | presentar apelacion, consultar expediente |
-| `sancion_firme` | consultar deuda, regularizar deuda, consultar expediente |
-| `plazo_7_dias_habiles_rec` | regularizar deuda, consultar deuda, consultar expediente |
-| `captura_vehicular` | consultar orden de captura, consultar expediente |
-| `retencion_bancaria` | consultar expediente, consultar deuda |
+```bash
+python scripts/process_knowledge.py
+```
 
-Estas acciones son consumidas por `satApp` para mostrar opciones ciudadanas.
+Si se necesita repetir OCR:
+
+```bash
+python scripts/ocr_with_lmstudio.py
+python scripts/process_knowledge.py
+```
+
+El flujo OCR puede requerir herramientas locales y LM Studio, segun la configuracion de los scripts.
 
 ## Estructura del repositorio
 
@@ -219,182 +246,51 @@ sat-rag/
     test_api.py              # Pruebas del contrato API
 ```
 
-## Como se conecta con satApp
+## Relacion con SatApp
 
-`satApp` configura la API mediante:
+SatApp puede funcionar con datos locales para mantener navegable el prototipo, pero `sat-rag` es la fuente preparada para alimentar una experiencia mas real:
 
-```bash
-EXPO_PUBLIC_SAT_API_URL=http://IP_DE_TU_PC:8000
-```
+- Casos y estados desde `/cases`.
+- Evidencia desde `/cases/{case_id}/evidence`.
+- Reglas desde `/rules`.
+- Explicaciones desde `/diagnostico-claro`.
+- Seguimiento desde `/cases/{case_id}/tracking`.
+- Acciones simuladas desde `/cases/{case_id}/actions`.
 
-La app consume:
-
-- `GET /cases` para listar casos.
-- `GET /cases/{case_id}` para detalle, timeline, opciones y canal.
-- `GET /cases/{case_id}/evidence` para evidencia.
-- `POST /cases/{case_id}/actions` para simular descargo.
-- `POST /diagnostico-claro` para explicar la situacion en lenguaje ciudadano.
-
-Si la API no esta disponible, `satApp` conserva datos locales para que el prototipo siga navegable.
-
-## Ejecutar localmente
-
-Desde WSL/Linux:
-
-```bash
-cd /home/eduardo/proyectos/SatApp/sat-rag
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-Verificar:
-
-```bash
-curl http://localhost:8000/health
-curl http://localhost:8000/cases
-curl http://localhost:8000/cases/demo-g11-descuento
-curl http://localhost:8000/cases/demo-g11-descuento/evidence
-curl "http://localhost:8000/rag/search?q=descuento&limit=3"
-```
-
-Swagger:
-
-```text
-http://localhost:8000/docs
-```
-
-Si se consume desde un telefono fisico, usar la IP LAN de la computadora en `satApp`, no `localhost`.
-
-Ejecutar pruebas:
-
-```bash
-.venv/bin/python -m pytest
-```
-
-## Payloads utiles
-
-Entender mi situacion:
-
-```bash
-curl -X POST http://localhost:8000/diagnostico-claro \
-  -H "Content-Type: application/json" \
-  -d '{
-    "caseId": "demo-g11-descuento",
-    "userNarrativeTranscript": "Tengo una papeleta G11 y quiero saber si puedo pagar con descuento",
-    "queryDate": "2026-06-13"
-  }'
-```
-
-Registrar descargo simulado:
-
-```bash
-curl -X POST http://localhost:8000/cases/demo-g11-descuento/actions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "action": "presentar_descargo",
-    "userStatement": "No estoy de acuerdo con la papeleta y solicito revision de la evidencia.",
-    "checklist": [
-      "Copia de la papeleta o resolucion",
-      "Documento de identidad",
-      "Evidencia o sustento"
-    ],
-    "attachments": ["sustento-descargo.pdf"]
-  }'
-```
-
-Reiniciar simulacion:
-
-```bash
-curl -X POST http://localhost:8000/demo/reset
-```
-
-## Regenerar conocimiento
-
-Cuando cambien las fuentes o se agreguen documentos:
-
-```bash
-python scripts/process_knowledge.py
-```
-
-Si se necesita repetir OCR:
-
-```bash
-python scripts/ocr_with_lmstudio.py
-python scripts/process_knowledge.py
-```
-
-El flujo OCR espera herramientas locales y puede requerir LM Studio segun la configuracion de los scripts.
-
-## Uso de RAG
-
-El RAG actual es una busqueda lexica sobre `knowledge/chunks/rag_chunks.jsonl`.
-
-Cada chunk conserva:
-
-- id;
-- titulo;
-- texto;
-- fuente;
-- pagina;
-- topico;
-- tags;
-- prioridad.
-
-Ejemplo de chunk:
-
-```json
-{
-  "id": "chunk_0406",
-  "title": "Informacion del Codigo de Transito - SAT Lima",
-  "topic": "codigo_transito_sat",
-  "tags": ["plazos", "descuentos", "descargo"],
-  "priority": "high"
-}
-```
-
-Pendiente para una version mas robusta:
-
-- embeddings;
-- base vectorial;
-- respuestas generativas con citas;
-- filtros por topico y fuente;
-- validacion legal previa a produccion.
+La direccion funcional recomendada es que SatApp use este backend para consultar informacion validada y, mas adelante, conectarlo a fuentes oficiales o integraciones reales.
 
 ## Privacidad y seguridad
 
-El proyecto esta construido para trabajar con datos de prueba.
+El proyecto esta construido para trabajar con datos ficticios.
 
-Reglas recomendadas antes de usar datos reales:
+Antes de usar datos reales se debe:
 
-- no almacenar DNI, placas, audios o narrativas sin consentimiento;
+- obtener consentimiento del usuario;
+- evitar almacenar DNI, placas, audios o narrativas completas sin necesidad;
 - redactar identificadores sensibles;
-- registrar fuentes y no textos personales completos;
-- aplicar limites de tamano y rate limiting;
-- restringir CORS en produccion;
 - separar datos publicos de datos personales;
-- auditar todo endpoint transaccional.
+- restringir CORS en produccion;
+- agregar autenticacion y autorizacion;
+- auditar endpoints transaccionales;
+- validar legalmente textos, plazos, enlaces y recomendaciones.
 
 ## Limitaciones actuales
 
-- La tabla de infracciones es parcial y requiere validacion manual.
-- Varias fuentes OCR fueron marcadas para revision.
-- No se calculan feriados ni vencimientos oficiales completos.
-- Algunas URLs institucionales requieren validacion.
-- La busqueda RAG todavia es lexica, no vectorial.
-- La fotopapeleta es compartida por todos los casos demo para validar UX, no es evidencia real de cada papeleta.
-- La simulacion transaccional solo cubre el descargo del caso G11.
-- La informacion no constituye asesoria legal ni reemplaza canales oficiales.
+- La tabla de infracciones es parcial.
+- Algunas fuentes OCR requieren revision manual.
+- La busqueda RAG es lexica, no vectorial.
+- No hay conexion oficial con sistemas SAT.
+- No hay pagos reales.
+- La evidencia fotografica es mock.
+- La simulacion transaccional cubre principalmente descargo y seguimiento demo.
+- Los calculos de plazos no contemplan todo el calendario oficial de feriados.
 
 ## Siguiente trabajo recomendado
 
 - Implementar busqueda semantica con embeddings.
-- Exponer un endpoint `/rag/query` con respuesta citada y disclaimer.
-- Completar tabla oficial de infracciones vigente.
-- Mejorar calculo de dias habiles con feriados.
-- Validar URLs y canales SAT.
-- Ampliar simulador de acciones para apelacion, pago y regularizacion.
-- Añadir pagos y seguimiento simulado con mas estados persistentes.
-- Endurecer privacidad antes de usar datos reales.
-- Incorporar feriados y reglas oficiales de computo cuando exista fuente validada.
+- Exponer respuestas citadas con fuentes verificables.
+- Completar y validar tabla oficial de infracciones.
+- Mejorar calculo de dias habiles y feriados.
+- Validar URLs y canales SAT vigentes.
+- Ampliar simulador para pagos, apelaciones y regularizacion.
+- Preparar autenticacion y proteccion de datos si se usaran datos reales.
