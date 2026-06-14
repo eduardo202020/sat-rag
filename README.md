@@ -1,597 +1,372 @@
-# Papeleta Clara - Base de conocimiento SAT/RAG
+# Papeleta Clara - sat-rag
 
-## Descripción v2
+Backend y base de conocimiento para Papeleta Clara. Este proyecto procesa documentacion relacionada con papeletas de transito del SAT de Lima y la expone como datos estructurados, chunks RAG y una API FastAPI consumible por la app movil `satApp`.
 
-Este repositorio contiene una base de conocimiento procesada para **Papeleta Clara**, un
-copiloto ciudadano orientado a explicar, seguir y resolver papeletas de tránsito administradas
-por el SAT de Lima.
+Su objetivo es separar dos responsabilidades:
 
-El proyecto transforma documentos PDF, páginas institucionales y archivos Markdown en:
+- Reglas deterministicas: etapas, plazos, descuentos, riesgos, canales y acciones.
+- Explicaciones con contexto: busqueda sobre documentos procesados y diagnostico claro con fuentes.
 
-- documentos Markdown limpios;
-- chunks preparados para Retrieval-Augmented Generation (RAG);
-- reglas determinísticas en JSON;
-- casos ficticios para demostración;
-- metadatos de fuentes y reportes de calidad.
+La informacion es orientativa y debe validarse con el expediente y canales oficiales antes de usarse en produccion.
 
-El objetivo es que una aplicación móvil o web pueda guiar al ciudadano mediante la ruta:
+## Que hace actualmente
 
-> Detectar -> Comprender -> Decidir -> Actuar -> Seguir
+### Procesa conocimiento documental
 
-La información generada es orientativa. No reemplaza la revisión del expediente, la normativa
-vigente ni los canales oficiales del SAT.
+El repositorio contiene fuentes institucionales y normativas transformadas en:
 
-## Estado actual
+- texto crudo;
+- Markdown limpio;
+- chunks JSONL para busqueda RAG;
+- JSON estructurados para reglas y flujos;
+- reportes de calidad y revision manual.
 
-- Fuentes procesadas: **14 archivos**.
-- Fuentes únicas: **13**.
-- Chunks RAG: **415**.
-- PDFs recuperados mediante OCR: **5**.
-- Casos demo: **4**, sin datos personales reales.
-- Tabla de infracciones: subconjunto parcial que requiere validación manual.
+Estado del procesamiento actual:
 
-Los detalles se encuentran en:
+| Elemento | Estado |
+|---|---:|
+| Archivos procesados | 14 |
+| Fuentes unicas | 13 |
+| Chunks RAG | 415 |
+| PDFs recuperados por OCR | 5 |
+| Casos de prueba | 4 |
+| Tabla de infracciones | Parcial, requiere validacion manual |
+
+Los reportes principales estan en:
 
 - `knowledge/reports/processing-report.md`
 - `knowledge/reports/ocr-lmstudio-report.md`
 - `knowledge/structured/manual-review.json`
 
+### Define la ruta de una papeleta
+
+El archivo `app/data/flujo-pit.json` modela la ruta de una papeleta de infraccion de transito:
+
+```text
+PIT emitida
+-> Inicio del procedimiento sancionador
+-> Plazo inicial de 5 dias habiles
+-> Informe Final de Instruccion
+-> Resolucion Final de Sancion
+-> Apelacion
+-> Sancion firme
+-> Ejecucion coactiva
+-> Medidas cautelares
+```
+
+El flujo considera dos fases:
+
+- `PAS`: Procedimiento Administrativo Sancionador.
+- `PEC`: Procedimiento de Ejecucion Coactiva.
+
+Cada etapa puede incluir:
+
+- descripcion;
+- accion ciudadana sugerida;
+- plazo;
+- tipo de plazo;
+- riesgo;
+- siguiente etapa;
+- fuente documental.
+
+### Modela descuentos, plazos y riesgos
+
+El archivo `app/data/reglas-plazos.json` contiene reglas extraidas de la documentacion procesada:
+
+- descuento de 83%;
+- descuento de 67%;
+- codigos excluidos de descuento;
+- plazo inicial para descargo;
+- plazo de apelacion;
+- plazo asociado a Resolucion de Ejecucion Coactiva;
+- reglas de riesgo coactivo y medidas cautelares.
+
+Estas reglas se deben usar de forma deterministica. No deben ser inventadas por un modelo generativo.
+
+### Relaciona acciones con canales oficiales
+
+El archivo `app/data/canales-sat.json` mapea necesidades ciudadanas y acciones con canales SAT:
+
+- Consultas en Linea.
+- Pagos en Linea.
+- Mesa de Partes Digital.
+- Agencia Virtual SAT.
+- Estado de Expedientes de Transito.
+- Alerta Pitazo.
+- SmartSAT.
+
+Algunos enlaces o canales requieren validacion manual antes de considerarse definitivos.
+
+### Expone casos de prueba
+
+`app/data/casos-demo.json` contiene cuatro casos no reales para validar el flujo:
+
+| Caso | Placa | Codigo | Situacion |
+|---|---|---|---|
+| `demo-g11-descuento` | `DEM001` | `G11` | Plazo inicial, descuento disponible |
+| `demo-g27-plazo-proximo` | `DEM002` | `G27` | Plazo inicial proximo a vencer |
+| `demo-m03-sancion-firme` | `DEM003` | `M03` | Sancion firme |
+| `demo-m42-riesgo-coactivo` | `DEM004` | `M42` | Riesgo coactivo/REC |
+
+Estos casos permiten probar rutas diferentes sin usar datos personales reales.
+
+### Sirve una API para la app movil
+
+La API esta implementada en `api/main.py` con FastAPI. Carga los JSON y chunks al iniciar, sin requerir una base de datos externa.
+
+Actualmente expone:
+
+| Metodo | Endpoint | Uso |
+|---|---|---|
+| `GET` | `/health` | Estado del servicio |
+| `GET` | `/cases` | Lista de casos agregados para la app |
+| `GET` | `/cases/{case_id}` | Caso, journey, timeline, opciones y checklist |
+| `GET` | `/cases/{case_id}/evidence` | Evidencia de prueba del caso |
+| `GET` | `/cases/{case_id}/tracking` | Seguimiento, constancias y alertas |
+| `POST` | `/cases/{case_id}/actions` | Registrar una accion simulada |
+| `GET` | `/submissions/{submission_id}` | Consultar constancia generada |
+| `GET` | `/alerts` | Listar alertas persistidas |
+| `POST` | `/demo/reset` | Reiniciar estado transaccional de prueba |
+| `GET` | `/infractions/{code}` | Consultar codigo de infraccion normalizado |
+| `GET` | `/channels` | Listar canales SAT |
+| `GET` | `/channels?action=...` | Buscar canal por accion |
+| `GET` | `/glossary/{term}` | Consultar definiciones simples |
+| `GET` | `/rules` | Reglas de plazos, descuentos y riesgos |
+| `GET` | `/rag/search?q=...` | Busqueda lexica sobre chunks |
+| `POST` | `/diagnostico-claro` | Diagnostico informativo de un caso |
+
+### Simula una accion transaccional
+
+El backend incluye una simulacion inicial para el caso `demo-g11-descuento`:
+
+1. La app presenta un descargo.
+2. La API redacta datos sensibles de la narrativa.
+3. Se genera una constancia ficticia.
+4. El estado del journey cambia a etapa posterior.
+5. Se pueden consultar tracking y alertas.
+
+La persistencia se guarda en:
+
+```text
+data/sat_demo.db
+```
+
+Este simulador permite mostrar una historia completa durante una demostracion.
+
+## Acciones disponibles por etapa
+
+La API determina opciones segun la etapa actual del caso:
+
+| Etapa | Acciones principales |
+|---|---|
+| `inicio_pas` | consultar papeleta, presentar descargo, pagar |
+| `plazo_inicial_5_dias` | presentar descargo, pagar, consultar expediente |
+| `emision_informe_ifi` | consultar expediente, dar seguimiento |
+| `notificacion_informe` | presentar reclamo, consultar expediente |
+| `resolucion_final_sancion` | presentar apelacion, consultar expediente |
+| `sancion_firme` | consultar deuda, regularizar deuda, consultar expediente |
+| `plazo_7_dias_habiles_rec` | regularizar deuda, consultar deuda, consultar expediente |
+| `captura_vehicular` | consultar orden de captura, consultar expediente |
+| `retencion_bancaria` | consultar expediente, consultar deuda |
+
+Estas acciones son consumidas por `satApp` para mostrar opciones ciudadanas.
+
 ## Estructura del repositorio
 
 ```text
 sat-rag/
-  rag/                         # Documentos originales
-  knowledge/
-    raw/                       # Copias y extracciones crudas/OCR
-    clean/                     # Documentos Markdown limpios
-    structured/                # Manifiesto y asuntos para revisión
-    chunks/
-      rag_chunks.jsonl         # Corpus preparado para RAG
-    reports/                   # Reportes de procesamiento y OCR
+  api/
+    main.py                  # API FastAPI
+    demo_store.py            # Persistencia SQLite para simulacion
   app/data/
-    codigos-infraccion.json    # Subconjunto estructurado de infracciones
-    reglas-plazos.json         # Descuentos, plazos y reglas de riesgo
-    flujo-pit.json             # Etapas del procedimiento PAS/PEC
-    canales-sat.json           # Canales oficiales por acción ciudadana
-    casos-demo.json            # Casos totalmente ficticios
-    glosario.json              # Definiciones en lenguaje simple
-    fuentes-oficiales.json     # Índice de fuentes
-  lib/knowledge/               # Utilidades TypeScript para Expo/React Native
+    flujo-pit.json           # Ruta PAS/PEC
+    reglas-plazos.json       # Descuentos, plazos y riesgos
+    canales-sat.json         # Canales por accion
+    casos-demo.json          # Casos de prueba
+    codigos-infraccion.json  # Subconjunto de codigos
+    glosario.json            # Definiciones ciudadanas
+    fuentes-oficiales.json   # Fuentes usadas
+  knowledge/
+    raw/                     # Fuentes y extracciones crudas
+    clean/                   # Markdown limpio
+    chunks/rag_chunks.jsonl  # Corpus RAG
+    reports/                 # Reportes de procesamiento
+    structured/              # Manifest y revision manual
+  lib/knowledge/             # Utilidades TypeScript de referencia
   scripts/
-    process_knowledge.py       # Generador principal
-    ocr_with_lmstudio.py       # OCR y revisión local mediante LM Studio
+    process_knowledge.py     # Procesamiento principal
+    ocr_with_lmstudio.py     # OCR y revision local
+  tests/
+    test_api.py              # Pruebas del contrato API
 ```
 
-## Dos tipos de datos
+## Como se conecta con satApp
 
-### Datos estructurados y determinísticos
+`satApp` configura la API mediante:
 
-Los archivos de `app/data/` deben utilizarse para decisiones que no deben depender de un LLM:
+```bash
+EXPO_PUBLIC_SAT_API_URL=http://IP_DE_TU_PC:8000
+```
 
-- determinar etapas;
-- mostrar plazos conocidos;
-- identificar descuentos y exclusiones;
-- elegir canales oficiales;
-- mostrar acciones y CTA;
-- consultar glosario, infracciones y casos demo.
+La app consume:
 
-Nunca se debe pedir al LLM que invente o calcule estas reglas.
+- `GET /cases` para listar casos.
+- `GET /cases/{case_id}` para detalle, timeline, opciones y canal.
+- `GET /cases/{case_id}/evidence` para evidencia.
+- `POST /cases/{case_id}/actions` para simular descargo.
+- `POST /diagnostico-claro` para explicar la situacion en lenguaje ciudadano.
 
-### Corpus RAG
+Si la API no esta disponible, `satApp` conserva datos locales para que el prototipo siga navegable.
 
-`knowledge/chunks/rag_chunks.jsonl` contiene una línea JSON por chunk:
+## Ejecutar localmente
+
+Desde WSL/Linux:
+
+```bash
+cd /home/eduardo/proyectos/sat/sat-rag
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Verificar:
+
+```bash
+curl http://localhost:8000/health
+curl http://localhost:8000/cases
+curl http://localhost:8000/cases/demo-g11-descuento
+curl "http://localhost:8000/rag/search?q=descuento&limit=3"
+```
+
+Swagger:
+
+```text
+http://localhost:8000/docs
+```
+
+Si se consume desde un telefono fisico, usar la IP LAN de la computadora en `satApp`, no `localhost`.
+
+## Payloads utiles
+
+Diagnostico claro:
+
+```bash
+curl -X POST http://localhost:8000/diagnostico-claro \
+  -H "Content-Type: application/json" \
+  -d '{
+    "caseId": "demo-g11-descuento",
+    "userNarrativeTranscript": "Tengo una papeleta G11 y quiero saber si puedo pagar con descuento",
+    "queryDate": "2026-06-13"
+  }'
+```
+
+Registrar descargo simulado:
+
+```bash
+curl -X POST http://localhost:8000/cases/demo-g11-descuento/actions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "action": "presentar_descargo",
+    "userStatement": "No estoy de acuerdo con la papeleta y solicito revision de la evidencia.",
+    "checklist": [
+      "Copia de la papeleta o resolucion",
+      "Documento de identidad",
+      "Evidencia o sustento"
+    ],
+    "attachments": ["sustento-descargo.pdf"]
+  }'
+```
+
+Reiniciar simulacion:
+
+```bash
+curl -X POST http://localhost:8000/demo/reset
+```
+
+## Regenerar conocimiento
+
+Cuando cambien las fuentes o se agreguen documentos:
+
+```bash
+python scripts/process_knowledge.py
+```
+
+Si se necesita repetir OCR:
+
+```bash
+python scripts/ocr_with_lmstudio.py
+python scripts/process_knowledge.py
+```
+
+El flujo OCR espera herramientas locales y puede requerir LM Studio segun la configuracion de los scripts.
+
+## Uso de RAG
+
+El RAG actual es una busqueda lexica sobre `knowledge/chunks/rag_chunks.jsonl`.
+
+Cada chunk conserva:
+
+- id;
+- titulo;
+- texto;
+- fuente;
+- pagina;
+- topico;
+- tags;
+- prioridad.
+
+Ejemplo de chunk:
 
 ```json
 {
-  "id": "chunk_0001",
-  "title": "Ruta de la papeleta de infracción de tránsito",
-  "text": "...",
-  "source_file": "01 - RUTA DEL PAPELETA DE INFRACCIÓN DE TRÁNSITO.pdf",
-  "source_url": null,
-  "topic": "ruta_pit",
-  "section": "Página 1",
-  "page": 1,
-  "tags": ["plazos", "descargo"],
+  "id": "chunk_0406",
+  "title": "Informacion del Codigo de Transito - SAT Lima",
+  "topic": "codigo_transito_sat",
+  "tags": ["plazos", "descuentos", "descargo"],
   "priority": "high"
 }
 ```
 
-Los chunks sirven para recuperar contexto y redactar explicaciones. La respuesta final siempre
-debe incluir fuentes y un disclaimer.
-
-## Regenerar la base de conocimiento
-
-Requisitos:
-
-- Windows y PowerShell;
-- Python 3.11 o posterior;
-- `pdftotext`, `pdfinfo` y `pdftoppm`;
-- Tesseract OCR para regenerar los PDFs escaneados;
-- LM Studio en `http://127.0.0.1:1234` para revisar OCR.
-
-### Procesamiento normal
-
-Cuando los archivos de `rag/` ya tienen texto u OCR generado:
-
-```powershell
-cd C:\Users\pc\Documents\proyectos\SatApp\sat-rag
-python scripts\process_knowledge.py
-```
-
-Este comando regenera los documentos limpios, chunks, JSON y reportes principales.
-
-### Repetir OCR
-
-El script espera que LM Studio tenga cargado el identificador `qwen-ocr-review`:
-
-```powershell
-lms load qwen2.5-7b-instruct `
-  --gpu max `
-  --context-length 16384 `
-  --parallel 1 `
-  --identifier qwen-ocr-review `
-  --yes
-
-python scripts\ocr_with_lmstudio.py
-python scripts\process_knowledge.py
-```
-
-El OCR conserva el texto crudo. LM Studio solamente revisa su calidad y señala páginas que
-deben contrastarse con el PDF original.
-
-## Servir el conocimiento mediante FastAPI
-
-La API puede comenzar sin una base de datos externa: carga los JSON y `rag_chunks.jsonl` al
-iniciar el proceso. Esta opción es suficiente para un MVP o una hackatón.
-
-La primera implementación ejecutable ya está disponible en `api/main.py`. Expone casos
-agregados para la app, rutas de usuario, canales, búsqueda léxica y diagnóstico claro.
-También incluye un simulador transaccional para la historia G11: persiste descargos,
-constancias y alertas ficticias en `data/sat_demo.db`.
-
-### Crear el entorno
-
-```powershell
-cd C:\Users\pc\Documents\proyectos\SatApp\sat-rag
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-Dependencias opcionales según la integración:
-
-```powershell
-# Cliente de LM Studio/OpenAI compatible
-pip install openai
-
-# SQLite asíncrono y SQLAlchemy
-pip install sqlalchemy aiosqlite
-
-# PostgreSQL y pgvector
-pip install "psycopg[binary]" pgvector sqlalchemy
-```
-
-### Implementación mínima
-
-Crear `api/main.py` con una implementación equivalente a:
-
-```python
-from __future__ import annotations
-
-import json
-from pathlib import Path
-from typing import Any
-
-from fastapi import FastAPI, HTTPException, Query
-
-
-ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "app" / "data"
-CHUNKS_PATH = ROOT / "knowledge" / "chunks" / "rag_chunks.jsonl"
-
-
-def load_json(name: str) -> Any:
-    return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
-
-
-def load_chunks() -> list[dict[str, Any]]:
-    return [
-        json.loads(line)
-        for line in CHUNKS_PATH.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-
-
-infractions = load_json("codigos-infraccion.json")
-flow = load_json("flujo-pit.json")
-rules = load_json("reglas-plazos.json")
-channels = load_json("canales-sat.json")
-cases = load_json("casos-demo.json")
-glossary = load_json("glosario.json")
-sources = load_json("fuentes-oficiales.json")
-chunks = load_chunks()
-
-app = FastAPI(
-    title="Papeleta Clara Knowledge API",
-    version="1.0.0",
-    description="API informativa para consultar reglas determinísticas y contexto RAG.",
-)
-
-
-def normalize_code(code: str) -> str:
-    code = "".join(char for char in code.upper() if char.isalnum())
-    if len(code) >= 2 and code[0] in "MGL" and code[1:].isdigit():
-        return f"{code[0]}{int(code[1:]):02d}"
-    return code
-
-
-@app.get("/health")
-def health() -> dict[str, Any]:
-    return {"status": "ok", "chunks": len(chunks), "sources": len(sources)}
-
-
-@app.get("/infractions/{code}")
-def get_infraction(code: str) -> dict[str, Any]:
-    normalized = normalize_code(code)
-    item = next((row for row in infractions if row["codigo"] == normalized), None)
-    if item is None:
-        raise HTTPException(status_code=404, detail="Código no encontrado")
-    return item
-
-
-@app.get("/stages/{stage_id}")
-def get_stage(stage_id: str) -> dict[str, Any]:
-    item = next((row for row in flow["stages"] if row["id"] == stage_id), None)
-    if item is None:
-        raise HTTPException(status_code=404, detail="Etapa no encontrada")
-    return item
-
-
-@app.get("/cases/{case_id}")
-def get_case(case_id: str) -> dict[str, Any]:
-    item = next((row for row in cases if row["id"] == case_id), None)
-    if item is None:
-        raise HTTPException(status_code=404, detail="Caso no encontrado")
-    return item
-
-
-@app.get("/channels")
-def get_channels(action: str | None = None) -> list[dict[str, Any]]:
-    if not action:
-        return channels
-    return [
-        channel
-        for channel in channels
-        if action in channel["recommended_for_actions"]
-    ]
-
-
-@app.get("/glossary/{term}")
-def get_glossary_term(term: str) -> dict[str, Any]:
-    normalized = term.casefold()
-    item = next((row for row in glossary if row["term"].casefold() == normalized), None)
-    if item is None:
-        raise HTTPException(status_code=404, detail="Término no encontrado")
-    return item
-
-
-@app.get("/rules")
-def get_rules() -> dict[str, Any]:
-    return rules
-
-
-@app.get("/rag/search")
-def search_chunks(
-    q: str = Query(min_length=2),
-    topic: str | None = None,
-    limit: int = Query(default=5, ge=1, le=20),
-) -> list[dict[str, Any]]:
-    terms = q.casefold().split()
-    candidates = chunks if topic is None else [
-        chunk for chunk in chunks if chunk["topic"] == topic
-    ]
-
-    ranked = []
-    for chunk in candidates:
-        searchable = f'{chunk["title"]} {chunk["text"]} {" ".join(chunk["tags"])}'.casefold()
-        score = sum(searchable.count(term) for term in terms)
-        if score:
-            ranked.append((score, chunk))
-
-    ranked.sort(key=lambda item: item[0], reverse=True)
-    return [{**chunk, "score": score} for score, chunk in ranked[:limit]]
-```
-
-### Ejecutar FastAPI
-
-```powershell
-uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-Interfaces disponibles:
-
-- API: `http://localhost:8000`
-- Swagger/OpenAPI: `http://localhost:8000/docs`
-- Esquema OpenAPI: `http://localhost:8000/openapi.json`
-
-Para consumir la API desde Expo/React Native en otro dispositivo de la red, se debe utilizar
-la IP local de la computadora en lugar de `localhost` y configurar CORS explícitamente para
-los orígenes permitidos.
-
-Pruebas rápidas:
-
-```powershell
-Invoke-RestMethod http://localhost:8000/health
-Invoke-RestMethod http://localhost:8000/infractions/G11
-Invoke-RestMethod http://localhost:8000/stages/plazo_inicial_5_dias
-Invoke-RestMethod "http://localhost:8000/rag/search?q=medida%20cautelar&limit=3"
-```
-
-## Endpoints recomendados
-
-| Método | Endpoint | Uso |
-|---|---|---|
-| `GET` | `/health` | Estado de la API |
-| `GET` | `/infractions/{code}` | Consultar un código normalizado |
-| `GET` | `/stages/{stage_id}` | Consultar una etapa PAS/PEC |
-| `GET` | `/cases/{case_id}` | Obtener un caso demo |
-| `GET` | `/cases/{case_id}/evidence` | Revisar evidencia ficticia |
-| `POST` | `/cases/{case_id}/actions` | Registrar el descargo ficticio G11 |
-| `GET` | `/cases/{case_id}/tracking` | Consultar etapa, constancias y alertas |
-| `GET` | `/submissions/{submission_id}` | Obtener una constancia demo |
-| `GET` | `/alerts` | Listar alertas persistidas |
-| `POST` | `/demo/reset` | Reiniciar el estado de la demostración |
-| `GET` | `/channels?action=...` | Obtener canales oficiales para una acción |
-| `GET` | `/glossary/{term}` | Consultar lenguaje ciudadano |
-| `GET` | `/rules` | Obtener reglas determinísticas |
-| `GET` | `/rag/search?q=...` | Búsqueda léxica inicial |
-| `POST` | `/rag/query` | Recuperación vectorial y respuesta con fuentes |
-| `POST` | `/diagnostico-claro` | Diagnóstico informativo sobre un caso |
-
-## Bases de datos recomendadas
-
-### Opción 1: archivos JSON en memoria
-
-Útil para:
-
-- desarrollo local;
-- hackatón;
-- pocos usuarios;
-- despliegues simples.
-
-Ventajas:
-
-- no requiere infraestructura;
-- reglas fáciles de auditar;
-- arranque rápido.
-
-Limitaciones:
-
-- las búsquedas RAG son léxicas;
-- los cambios requieren reiniciar la API;
-- no es ideal para escalar.
-
-### Opción 2: SQLite con FTS5
-
-Útil para un backend local con búsqueda textual rápida.
-
-Tablas sugeridas:
-
-```sql
-CREATE TABLE chunks (
-    id TEXT PRIMARY KEY,
-    title TEXT NOT NULL,
-    text TEXT NOT NULL,
-    source_file TEXT NOT NULL,
-    source_url TEXT,
-    topic TEXT NOT NULL,
-    section TEXT,
-    page INTEGER,
-    tags_json TEXT NOT NULL,
-    priority TEXT NOT NULL
-);
-
-CREATE VIRTUAL TABLE chunks_fts USING fts5(
-    id UNINDEXED,
-    title,
-    text,
-    tags
-);
-```
-
-SQLite permite reemplazar la búsqueda simple del ejemplo FastAPI por búsquedas `MATCH`.
-
-### Opción 3: PostgreSQL con pgvector
-
-Es la opción recomendada cuando se necesita recuperación semántica, filtros y escalabilidad.
-
-Esquema sugerido:
-
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;
-
-CREATE TABLE rag_chunks (
-    id TEXT PRIMARY KEY,
-    title TEXT NOT NULL,
-    text TEXT NOT NULL,
-    source_file TEXT NOT NULL,
-    source_url TEXT,
-    topic TEXT NOT NULL,
-    section TEXT,
-    page INTEGER,
-    tags JSONB NOT NULL DEFAULT '[]',
-    priority TEXT NOT NULL,
-    embedding VECTOR(768)
-);
-
-CREATE INDEX rag_chunks_embedding_idx
-ON rag_chunks
-USING hnsw (embedding vector_cosine_ops);
-
-CREATE INDEX rag_chunks_topic_idx ON rag_chunks(topic);
-CREATE INDEX rag_chunks_tags_idx ON rag_chunks USING gin(tags);
-```
-
-La dimensión `768` corresponde al modelo local
-`text-embedding-nomic-embed-text-v1.5`. Debe comprobarse antes de crear la tabla si se
-reemplaza el modelo.
-
-Supabase puede utilizarse como PostgreSQL administrado con la extensión pgvector.
-
-## Embeddings mediante LM Studio
-
-LM Studio expone una API compatible con OpenAI en:
-
-```text
-http://127.0.0.1:1234/v1
-```
-
-Modelo disponible para embeddings:
-
-```text
-text-embedding-nomic-embed-text-v1.5
-```
-
-Cargarlo:
-
-```powershell
-lms load text-embedding-nomic-embed-text-v1.5 --identifier sat-embeddings --yes
-```
-
-Ejemplo Python:
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    base_url="http://127.0.0.1:1234/v1",
-    api_key="lm-studio",
-)
-
-response = client.embeddings.create(
-    model="sat-embeddings",
-    input="Plazo para presentar descargo contra una papeleta",
-)
-
-embedding = response.data[0].embedding
-```
-
-Para indexar:
-
-1. leer cada línea de `knowledge/chunks/rag_chunks.jsonl`;
-2. generar el embedding usando solamente `title + text + tags`;
-3. guardar el chunk, metadatos y embedding;
-4. conservar `source_file`, `page` y `source_url`;
-5. no indexar nuevamente un `id` sin actualizarlo explícitamente.
-
-## Flujo recomendado para `/rag/query`
-
-Entrada:
-
-```json
-{
-  "question": "¿Qué sucede si no atiendo la resolución de ejecución coactiva?",
-  "topic": "ejecucion_coactiva",
-  "limit": 5
-}
-```
-
-Proceso:
-
-1. Generar embedding de la pregunta.
-2. Recuperar chunks similares con filtros por `topic`, `tags` y `priority`.
-3. Priorizar reglas determinísticas de `app/data/reglas-plazos.json`.
-4. Entregar al LLM solamente los chunks recuperados.
-5. Exigir que el LLM cite las fuentes recuperadas.
-6. Devolver respuesta, fuentes y disclaimer.
-
-Salida recomendada:
-
-```json
-{
-  "answer": "La Resolución de Ejecución Coactiva contiene un mandato...",
-  "sources": [
-    {
-      "file": "06-procedimiento-ejecucion-coactiva.pdf",
-      "page": 7,
-      "chunk_id": "chunk_0000"
-    }
-  ],
-  "requires_manual_review": false,
-  "disclaimer": "Información orientativa; verifica tu expediente y los canales oficiales."
-}
-```
-
-## Diagnóstico Claro
-
-El endpoint conceptual debe recibir:
-
-```json
-{
-  "caseId": "demo-m42-riesgo-coactivo",
-  "userNarrativeTranscript": "Recibí una resolución y deseo saber qué opciones tengo.",
-  "queryDate": "2026-06-13"
-}
-```
-
-El backend debe:
-
-1. obtener el caso y la etapa desde los JSON determinísticos;
-2. identificar plazos y riesgos sin pedirlos al LLM;
-3. resumir la narrativa sin conservar datos sensibles innecesarios;
-4. recuperar chunks RAG relevantes;
-5. sugerir documentos y opciones;
-6. seleccionar un canal oficial;
-7. incluir fuentes y disclaimer.
-
-La implementación TypeScript de referencia está en:
-
-```text
-lib/knowledge/diagnosticoClaro.ts
-```
-
-## Seguridad y privacidad
-
-- No almacenar narrativas, audios, placas, DNI o expedientes reales sin consentimiento.
-- No enviar datos personales a servicios externos por defecto.
-- Limitar tamaño de solicitudes y aplicar rate limiting.
-- Registrar IDs de fuentes y chunks, no narrativas completas.
-- Tratar los casos demo como datos ficticios.
-- No prometer resultados ni emitir asesoría legal definitiva.
-
-## Calidad y revisión manual
-
-Las fuentes OCR pueden contener errores. Antes de convertir texto OCR en una regla:
-
-1. revisar la página original;
-2. contrastar con una fuente oficial vigente;
-3. conservar archivo y página;
-4. marcar `requires_manual_review: true` si existe ambigüedad.
-
-No deben generarse reglas determinísticas directamente desde páginas calificadas como `low`
-sin revisión humana.
-
-## Operación recomendada
-
-Cuando se agreguen o modifiquen fuentes:
-
-```powershell
-# Solo cuando sea necesario repetir OCR
-python scripts\ocr_with_lmstudio.py
-
-# Regenerar documentos, chunks y JSON
-python scripts\process_knowledge.py
-
-# Revisar resultados
-Get-Content knowledge\reports\processing-report.md
-Get-Content knowledge\reports\ocr-lmstudio-report.md
-```
-
-Después se debe volver a indexar `rag_chunks.jsonl` en la base vectorial utilizando el `id` de
-cada chunk como clave primaria.
-
-## Alcance y advertencia
-
-Este repositorio está preparado para un MVP y para construir una API FastAPI sobre datos
-conservadores y trazables. Todavía requiere validación legal y completar la tabla oficial de
-infracciones antes de utilizarse como una fuente normativa definitiva.
+Pendiente para una version mas robusta:
+
+- embeddings;
+- base vectorial;
+- respuestas generativas con citas;
+- filtros por topico y fuente;
+- validacion legal previa a produccion.
+
+## Privacidad y seguridad
+
+El proyecto esta construido para trabajar con datos de prueba.
+
+Reglas recomendadas antes de usar datos reales:
+
+- no almacenar DNI, placas, audios o narrativas sin consentimiento;
+- redactar identificadores sensibles;
+- registrar fuentes y no textos personales completos;
+- aplicar limites de tamano y rate limiting;
+- restringir CORS en produccion;
+- separar datos publicos de datos personales;
+- auditar todo endpoint transaccional.
+
+## Limitaciones actuales
+
+- La tabla de infracciones es parcial y requiere validacion manual.
+- Varias fuentes OCR fueron marcadas para revision.
+- No se calculan feriados ni vencimientos oficiales completos.
+- Algunas URLs institucionales requieren validacion.
+- La busqueda RAG todavia es lexica, no vectorial.
+- La simulacion transaccional solo cubre el descargo del caso G11.
+- La informacion no constituye asesoria legal ni reemplaza canales oficiales.
+
+## Siguiente trabajo recomendado
+
+- Implementar busqueda semantica con embeddings.
+- Exponer un endpoint `/rag/query` con respuesta citada y disclaimer.
+- Completar tabla oficial de infracciones vigente.
+- Mejorar calculo de dias habiles con feriados.
+- Validar URLs y canales SAT.
+- Ampliar simulador de acciones para apelacion, pago y regularizacion.
+- Endurecer privacidad antes de usar datos reales.
+- Alinear la pantalla Resultado de `satApp` con las acciones generadas por este backend.
